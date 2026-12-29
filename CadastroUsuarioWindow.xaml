@@ -1,0 +1,340 @@
+<Window x:Class="Papelaria.CadastroUsuarioWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cadastrar Usuário"
+        Width="1000"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        Background="White"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        FontFamily="Segoe UI"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        KeyDown="Window_KeyDown">
+
+    <Window.Resources>
+
+        <Style x:Key="LabelStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#475569"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+
+        <!-- Campo de texto: borda bem visível, cantos arredondados, azul quando está em uso -->
+        <Style x:Key="CampoStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderBrush" Value="#94A3B8"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#0F172A"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Borda"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"
+                                          Focusable="False"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Borda" Property="BorderBrush" Value="#64748B"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Borda" Property="BorderBrush" Value="#1296F3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Mesmo visual para o campo de senha -->
+        <Style x:Key="CampoSenhaStyle" TargetType="PasswordBox">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderBrush" Value="#94A3B8"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#0F172A"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="PasswordChar" Value="●"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border x:Name="Borda"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"
+                                          Focusable="False"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Borda" Property="BorderBrush" Value="#64748B"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Borda" Property="BorderBrush" Value="#1296F3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ComboStyle" TargetType="ComboBox">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderBrush" Value="#94A3B8"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+        </Style>
+
+        <Style x:Key="SalvarButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Background" Value="#1296F3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#0D7FD1"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CancelarButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="50"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="BorderBrush" Value="#94A3B8"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F1F5F9"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CloseButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="FontSize" Value="17"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="18">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#E2E8F0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TituloSecaoStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#0B7FD6"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+    </Window.Resources>
+
+    <!-- Moldura azul em volta da janela, pra ela se destacar do fundo -->
+    <Border BorderBrush="#1296F3" BorderThickness="2" Background="White">
+
+        <Grid>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Cabeçalho (arrastar a janela por aqui) -->
+            <Border Grid.Row="0"
+                    Background="#F1F5F9"
+                    BorderBrush="#CBD5E1"
+                    BorderThickness="0,0,0,1"
+                    Padding="36,22,26,20"
+                    MouseLeftButtonDown="Window_MouseLeftButtonDown">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock x:Name="TxtTitulo" Text="Cadastrar Usuário" FontSize="24" FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock Text="Preencha os dados de acesso e da empresa para criar o usuário."
+                                   FontSize="15" Foreground="#64748B" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <Button Style="{StaticResource CloseButtonStyle}" Content="✕" HorizontalAlignment="Right" VerticalAlignment="Top" Click="BtnFechar_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- Formulário em duas colunas: acesso | empresa -->
+            <Grid Grid.Row="1" Margin="36,30,36,0">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- ===================== DADOS DE ACESSO ===================== -->
+                <StackPanel Grid.Column="0">
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                        <Border Width="4" Height="20" Background="#1296F3" CornerRadius="2" Margin="0,0,10,0"/>
+                        <TextBlock Text="🔑  DADOS DE ACESSO" Style="{StaticResource TituloSecaoStyle}"/>
+                    </StackPanel>
+
+                    <TextBlock Text="Nome do usuário" Style="{StaticResource LabelStyle}"/>
+                    <TextBox x:Name="TxtNome" Style="{StaticResource CampoStyle}" Margin="0,0,0,18"/>
+
+                    <Grid Margin="0,0,0,18">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="Usuário (login)" Style="{StaticResource LabelStyle}"/>
+                            <TextBox x:Name="TxtLogin" Style="{StaticResource CampoStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Senha" Style="{StaticResource LabelStyle}"/>
+                            <PasswordBox x:Name="TxtSenha" Style="{StaticResource CampoSenhaStyle}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Style="{StaticResource LabelStyle}">
+                        <Run Text="E-mail"/>
+                        <Run Text=" *" Foreground="#E11D2E"/>
+                    </TextBlock>
+                    <TextBox x:Name="TxtEmail" Style="{StaticResource CampoStyle}" Margin="0,0,0,18"/>
+
+                    <TextBlock Text="Perfil de acesso" Style="{StaticResource LabelStyle}"/>
+                    <ComboBox x:Name="CmbPerfil" Style="{StaticResource ComboStyle}">
+                        <ComboBoxItem Content="Funcionário"/>
+                        <ComboBoxItem Content="Administrador"/>
+                    </ComboBox>
+
+                </StackPanel>
+
+                <!-- Linha divisória entre as duas colunas -->
+                <Border Grid.Column="1" Width="1" Background="#E2E8F0" Margin="36,0,36,0"/>
+
+                <!-- ===================== DADOS DA EMPRESA ===================== -->
+                <StackPanel Grid.Column="2">
+
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                        <Border Width="4" Height="20" Background="#1296F3" CornerRadius="2" Margin="0,0,10,0"/>
+                        <TextBlock Text="🏢  DADOS DA EMPRESA" Style="{StaticResource TituloSecaoStyle}"/>
+                    </StackPanel>
+
+                    <TextBlock Text="Nome da empresa" Style="{StaticResource LabelStyle}"/>
+                    <TextBox x:Name="TxtNomeEmpresa" Style="{StaticResource CampoStyle}" Margin="0,0,0,18"/>
+
+                    <Grid Margin="0,0,0,22">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="CNPJ" Style="{StaticResource LabelStyle}"/>
+                            <TextBox x:Name="TxtCnpj" Style="{StaticResource CampoStyle}"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Inscrição Estadual" Style="{StaticResource LabelStyle}"/>
+                            <TextBox x:Name="TxtInscricaoEstadual" Style="{StaticResource CampoStyle}"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Aviso -->
+                    <Border Background="#EAF4FE" BorderBrush="#BFDDF9" BorderThickness="1" CornerRadius="8" Padding="16,12">
+                        <TextBlock Text="O e-mail é obrigatório: é para ele que a senha é enviada se o usuário esquecer. Os dados da empresa são opcionais, e a senha pode ficar em branco ao editar para manter a atual."
+                                   FontSize="14" Foreground="#1E5F99" TextWrapping="Wrap" LineHeight="21"/>
+                    </Border>
+
+                </StackPanel>
+
+            </Grid>
+
+            <!-- Rodapé -->
+            <Border Grid.Row="2"
+                    Margin="0,30,0,0"
+                    Padding="36,20"
+                    Background="#F8FAFC"
+                    BorderBrush="#CBD5E1"
+                    BorderThickness="0,1,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="180"/>
+                    </Grid.ColumnDefinitions>
+                    <Button Grid.Column="0" Style="{StaticResource SalvarButtonStyle}" Content="Salvar - F2" Click="BtnSalvar_Click"/>
+                    <Button Grid.Column="2" Style="{StaticResource CancelarButtonStyle}" Content="Cancelar" Click="BtnCancelar_Click"/>
+                </Grid>
+            </Border>
+
+        </Grid>
+
+    </Border>
+
+</Window>

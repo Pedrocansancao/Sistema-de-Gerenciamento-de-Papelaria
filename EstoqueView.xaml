@@ -1,0 +1,583 @@
+<UserControl x:Class="Papelaria.EstoqueView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+      <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary Source="EstiloFiltros.xaml"/>
+        </ResourceDictionary.MergedDictionaries>
+
+        <Style x:Key="AbaStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#666666"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotaoFiltroStyle" TargetType="ToggleButton">
+            <Setter Property="Width" Value="42"/>
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#94A3B8"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="21">
+                            <TextBlock Text="⚙" FontSize="19" Foreground="#334155" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F1F5F9"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Background" Value="#EAF4FE"/>
+                                <Setter Property="BorderBrush" Value="#1296F3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotaoAbrirStyle" TargetType="Button">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Background" Value="#F0F0F0"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#E0E0E0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CampoEstoqueStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Width" Value="70"/>
+            <Setter Property="Padding" Value="6,0"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderBrush" Value="#1296F3"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+
+        <Style x:Key="BotaoSetaStyle" TargetType="ToggleButton">
+            <Setter Property="Width" Value="42"/>
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#94A3B8"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="21">
+                            <TextBlock Text="⌄" FontSize="22" FontWeight="Bold" Foreground="#334155" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,-5,0,0"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F1F5F9"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Background" Value="#EAF4FE"/>
+                                <Setter Property="BorderBrush" Value="#1296F3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotaoAdicionarValidadeStyle" TargetType="Button">
+            <Setter Property="Width" Value="42"/>
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Background" Value="#1296F3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="21">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#0D7FD1"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotaoBaixarStyle" TargetType="Button">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Background" Value="#F0F0F0"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#E0E0E0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ItemFiltroStyle" TargetType="RadioButton">
+            <Setter Property="Padding" Value="10,9"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Fundo" Background="Transparent" CornerRadius="4">
+                            <Grid Margin="{TemplateBinding Padding}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="22"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="Marca" Grid.Column="0" Text="✓" FontWeight="Bold" Foreground="#1296F3" Visibility="Collapsed"/>
+                                <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Marca" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Fundo" Property="Background" Value="#F5F5F5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DataGridEstoqueStyle" TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#F7F8FA"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#A0A0A0"/>
+            <Setter Property="VerticalGridLinesBrush" Value="#A0A0A0"/>
+            <Setter Property="RowHeaderWidth" Value="0"/>
+            <Setter Property="ColumnHeaderHeight" Value="44"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+
+        <Style x:Key="ColumnHeaderEstoqueStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#F5F6F8"/>
+            <Setter Property="Foreground" Value="#444444"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="BorderBrush" Value="#A0A0A0"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1.4"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="RowEstoqueStyle" TargetType="DataGridRow">
+            <Setter Property="Background" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F0F7FF"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Igual à linha normal, mas fica vermelha quando o produto está com estoque baixo -->
+        <Style x:Key="RowEstoqueBaixoStyle" TargetType="DataGridRow" BasedOn="{StaticResource RowEstoqueStyle}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding EstoqueBaixo}" Value="True">
+                    <Setter Property="Background" Value="#FDE8E8"/>
+                    <Setter Property="Foreground" Value="#B91C1C"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="CelulaCentralizadaEstoqueStyle" TargetType="DataGridCell">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+            <Setter Property="BorderBrush" Value="#E3E3E3"/>
+            <Setter Property="Padding" Value="8,0"/>
+        </Style>
+
+        <Style x:Key="TextoCentralizadoEstoqueStyle" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+
+      </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Título -->
+        <TextBlock Text="Estoque"
+                   Grid.Row="0"
+                   FontSize="34"
+                   FontWeight="Bold"
+                   Margin="0,0,0,16"/>
+
+        <!-- Abas -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,16">
+
+            <StackPanel Margin="0,0,30,0">
+                <Button x:Name="TabEstoquePorProduto" Content="Estoque por produto" Foreground="Black" Style="{StaticResource AbaStyle}" Click="Aba_Click"/>
+                <Border x:Name="IndicadorEstoquePorProduto" Height="2" Background="#1296F3" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <StackPanel>
+                <Button x:Name="TabControleValidade" Content="Controle de Validade" Style="{StaticResource AbaStyle}" Click="Aba_Click"/>
+                <Border x:Name="IndicadorControleValidade" Height="2" Background="Transparent" Margin="0,4,0,0"/>
+            </StackPanel>
+
+        </StackPanel>
+
+        <!-- Busca + Filtro -->
+        <Grid x:Name="BarraBuscaEstoquePorProduto" Grid.Row="2" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="500"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="TxtBusca"
+                     Grid.Column="0"
+                     Height="42"
+                     Padding="14,0"
+                     VerticalContentAlignment="Center"
+                     FontSize="14"
+                     BorderBrush="#D0D0D0"
+                     TextChanged="TxtBusca_TextChanged"/>
+
+            <ToggleButton x:Name="BtnFiltro" Grid.Column="2" Style="{StaticResource BotaoFiltroStyle}"/>
+
+            <Popup x:Name="PopupFiltro"
+                   Grid.Column="2"
+                   PlacementTarget="{Binding ElementName=BtnFiltro}"
+                   Placement="Bottom"
+                   IsOpen="{Binding IsChecked, ElementName=BtnFiltro, Mode=TwoWay}"
+                   AllowsTransparency="True"
+                   StaysOpen="False">
+
+                                <Border Style="{StaticResource CartaoFiltroStyle}" MinWidth="340">
+                    <StackPanel>
+                        <TextBlock Text="MOSTRAR" Style="{StaticResource TituloFiltroStyle}"/>
+                        <RadioButton x:Name="RbFiltroTodos" Style="{StaticResource OpcaoFiltroStyle}" GroupName="FiltroEstoque" Content="Todos Produtos" IsChecked="True" Checked="Filtro_Changed"/>
+                        <RadioButton x:Name="RbFiltroEmEstoque" Style="{StaticResource OpcaoFiltroStyle}" GroupName="FiltroEstoque" Content="Produtos em Estoque" Checked="Filtro_Changed"/>
+                        <RadioButton x:Name="RbFiltroForaEstoque" Style="{StaticResource OpcaoFiltroStyle}" GroupName="FiltroEstoque" Content="Produtos fora de Estoque" Checked="Filtro_Changed"/>
+                        <RadioButton x:Name="RbFiltroAbaixoMinimo" Style="{StaticResource OpcaoFiltroStyle}" GroupName="FiltroEstoque" Content="Produtos com estoque abaixo do mínimo" Checked="Filtro_Changed"/>
+                    </StackPanel>
+                </Border>
+
+            </Popup>
+
+        </Grid>
+
+        <!-- Painel: Estoque por produto -->
+        <Grid x:Name="PainelEstoquePorProduto" Grid.Row="3">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <ScrollViewer Grid.Row="0"
+                          HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Disabled">
+
+                <DataGrid x:Name="GridEstoque"
+                          Width="1400"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="All"
+                          BorderThickness="1.4"
+                          BorderBrush="#A0A0A0"
+                          RowHeight="56"
+                          Style="{StaticResource DataGridEstoqueStyle}"
+                          ColumnHeaderStyle="{StaticResource ColumnHeaderEstoqueStyle}"
+                          RowStyle="{StaticResource RowEstoqueBaixoStyle}"
+                          CellStyle="{StaticResource CelulaCentralizadaEstoqueStyle}"
+                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+
+                    <DataGrid.Columns>
+
+                        <DataGridTemplateColumn Header="Ação" Width="90">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="Abrir - F2"
+                                            Style="{StaticResource BotaoAbrirStyle}"
+                                            Click="BtnAbrirProduto_Click"
+                                            Tag="{Binding}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTextColumn Header="Produto" Binding="{Binding Nome}" Width="260" ElementStyle="{StaticResource TextoCentralizadoEstoqueStyle}"/>
+
+                        <DataGridTemplateColumn Header="Estoque Atual" Width="110">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <TextBox Text="{Binding Disponivel, UpdateSourceTrigger=PropertyChanged}"
+                                             Style="{StaticResource CampoEstoqueStyle}"
+                                             PreviewTextInput="TxtEstoqueAtual_PreviewTextInput"
+                                             GotKeyboardFocus="TxtEstoqueAtual_GotKeyboardFocus"
+                                             LostFocus="TxtEstoqueAtual_LostFocus"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                                                <DataGridTextColumn Header="Disponível" Binding="{Binding Disponivel}" Width="90" IsReadOnly="True" ElementStyle="{StaticResource TextoCentralizadoEstoqueStyle}"/>
+
+                        <!-- ===== Valores de UMA unidade ===== -->
+                        <DataGridTextColumn Binding="{Binding PrecoCusto, StringFormat=C2, ConverterCulture=pt-BR}" Width="140" IsReadOnly="True" ElementStyle="{StaticResource TextoCentralizadoEstoqueStyle}">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="Custo unitário" ToolTip="Quanto você paga por 1 unidade deste produto."/>
+                            </DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding Preco, StringFormat=C2, ConverterCulture=pt-BR}" Width="140" IsReadOnly="True" ElementStyle="{StaticResource TextoCentralizadoEstoqueStyle}">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="Preço unitário" ToolTip="Por quanto você vende 1 unidade deste produto."/>
+                            </DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding LucroUnitario, StringFormat=C2, ConverterCulture=pt-BR}" Width="160" IsReadOnly="True" ElementStyle="{StaticResource TextoCentralizadoEstoqueStyle}">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="Lucro por unidade" ToolTip="Quanto sobra para você a cada unidade vendida (preço de venda menos o custo)."/>
+                            </DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding MarkupPercentual, ConverterCulture=pt-BR, StringFormat={}{0:N1}\%}" Width="120" IsReadOnly="True" ElementStyle="{StaticResource TextoCentralizadoEstoqueStyle}">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="% de Lucro" ToolTip="Quanto você ganha a mais em cima do que pagou. Exemplo: custo R$ 10,00 e venda R$ 15,00 = 50%."/>
+                            </DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+
+                        <!-- ===== Valores de TODO o estoque do produto ===== -->
+                        <DataGridTextColumn Binding="{Binding CustoTotal, StringFormat=C2, ConverterCulture=pt-BR}" Width="130" IsReadOnly="True" ElementStyle="{StaticResource TextoCentralizadoEstoqueStyle}">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="Custo Total" ToolTip="Custo unitário × quantidade que você tem em estoque. É o quanto você gastou nesses produtos."/>
+                            </DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+                        <DataGridTextColumn Binding="{Binding PrecoTotal, StringFormat=C2, ConverterCulture=pt-BR}" Width="130" IsReadOnly="True" ElementStyle="{StaticResource TextoCentralizadoEstoqueStyle}">
+                            <DataGridTextColumn.Header>
+                                <TextBlock Text="Preço Total" ToolTip="Preço unitário × quantidade em estoque. É quanto você receberia se vendesse todo o estoque deste produto."/>
+                            </DataGridTextColumn.Header>
+                        </DataGridTextColumn>
+
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+            </ScrollViewer>
+
+            <!-- Totais -->
+            <Border Grid.Row="1" BorderBrush="#E0E0E0" BorderThickness="0,1,0,0" Padding="0,10,0,0" Margin="0,6,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Total Estoque Atual: " FontWeight="Bold" Margin="0,0,4,0"
+                               ToolTip="Soma das unidades dos produtos que aparecem na tabela."/>
+                    <TextBlock x:Name="TxtTotalEstoque" Text="0" Margin="0,0,24,0"/>
+
+                    <TextBlock Text="Total Custo: " FontWeight="Bold" Margin="0,0,4,0"
+                               ToolTip="Quanto você gastou nos produtos que estão no estoque (soma do Custo Total da tabela)."/>
+                    <TextBlock x:Name="TxtTotalCusto" Text="R$ 0,00" Margin="0,0,24,0"/>
+
+                    <TextBlock Text="Total Preço: " FontWeight="Bold" Margin="0,0,4,0"
+                               ToolTip="Quanto você receberia se vendesse todo o estoque que aparece na tabela (soma do Preço Total)."/>
+                    <TextBlock x:Name="TxtTotalPreco" Text="R$ 0,00" Margin="0,0,24,0"/>
+
+                    <TextBlock Text="Lucro previsto: " FontWeight="Bold" Margin="0,0,4,0"
+                               ToolTip="Total Preço menos Total Custo: quanto sobra para você se vender todo o estoque."/>
+                    <TextBlock x:Name="TxtTotalLucro" Text="R$ 0,00" FontWeight="SemiBold" Foreground="#059669" Margin="0,0,32,0"/>
+
+                    <Border Width="14" Height="14" CornerRadius="3" Background="#FDE8E8" BorderBrush="#B91C1C"
+                            BorderThickness="1" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                    <TextBlock Text="Linha vermelha = estoque baixo (no limite definido no produto, ou abaixo dele)"
+                               Foreground="#B91C1C" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+        </Grid>
+
+        <!-- Painel: Controle de Validade -->
+        <Grid x:Name="PainelControleValidade" Grid.Row="3" Visibility="Collapsed">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Adicionar + Busca + Filtro -->
+            <Grid Grid.Row="0" Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="14"/>
+                    <ColumnDefinition Width="500"/>
+                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0"
+                        Style="{StaticResource BotaoAdicionarValidadeStyle}"
+                        Content="+"
+                        Click="BtnAdicionarValidade_Click"/>
+
+                <TextBox x:Name="TxtBuscaValidade"
+                         Grid.Column="2"
+                         Height="42"
+                         Padding="14,0"
+                         VerticalContentAlignment="Center"
+                         FontSize="14"
+                         BorderBrush="#D0D0D0"
+                         TextChanged="TxtBuscaValidade_TextChanged"/>
+
+                <ToggleButton x:Name="BtnSetaFiltroValidade" Grid.Column="4" Style="{StaticResource BotaoSetaStyle}"/>
+
+                <Popup x:Name="PopupFiltroValidade"
+                       Grid.Column="4"
+                       PlacementTarget="{Binding ElementName=BtnSetaFiltroValidade}"
+                       Placement="Bottom"
+                       IsOpen="{Binding IsChecked, ElementName=BtnSetaFiltroValidade, Mode=TwoWay}"
+                       AllowsTransparency="True"
+                       StaysOpen="False">
+
+                                        <Border Style="{StaticResource CartaoFiltroStyle}" MinWidth="380">
+                        <StackPanel>
+                            <TextBlock Text="MOSTRAR" Style="{StaticResource TituloFiltroStyle}"/>
+                            <RadioButton x:Name="RbValidadeNaoBaixados" Style="{StaticResource OpcaoFiltroStyle}" GroupName="FiltroValidade" Content="Mostrar apenas produtos não baixados" IsChecked="True" Checked="FiltroValidade_Changed"/>
+                            <RadioButton x:Name="RbValidadeTodos" Style="{StaticResource OpcaoFiltroStyle}" GroupName="FiltroValidade" Content="Mostrar todos produtos" Checked="FiltroValidade_Changed"/>
+                        </StackPanel>
+                    </Border>
+
+                </Popup>
+
+            </Grid>
+
+            <!-- Tabela -->
+            <Grid Grid.Row="1">
+
+                <DataGrid x:Name="ListaControleValidade"
+                          HorizontalAlignment="Left"
+                          VerticalAlignment="Top"
+                          Width="900"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="All"
+                          BorderThickness="1.4"
+                          BorderBrush="#A0A0A0"
+                          RowHeight="56"
+                          Style="{StaticResource DataGridEstoqueStyle}"
+                          ColumnHeaderStyle="{StaticResource ColumnHeaderEstoqueStyle}"
+                          RowStyle="{StaticResource RowEstoqueStyle}"
+                          CellStyle="{StaticResource CelulaCentralizadaEstoqueStyle}"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+
+                    <DataGrid.Columns>
+
+                        <DataGridTemplateColumn Header="Ação" Width="150">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                                        <Button Content="Editar"
+                                                Style="{StaticResource BotaoAbrirStyle}"
+                                                Click="BtnEditarValidade_Click"
+                                                Tag="{Binding}"
+                                                Margin="0,0,6,0"/>
+                                        <Button Content="Baixar"
+                                                Style="{StaticResource BotaoBaixarStyle}"
+                                                Click="BtnBaixarValidade_Click"
+                                                Tag="{Binding}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTextColumn Header="Validade" Binding="{Binding ValidadeExibicao}" Width="120" ElementStyle="{StaticResource TextoCentralizadoEstoqueStyle}"/>
+                        <DataGridTextColumn Header="Produto" Binding="{Binding ProdutoNome}" Width="220" ElementStyle="{StaticResource TextoCentralizadoEstoqueStyle}"/>
+                        <DataGridTextColumn Header="Código" Binding="{Binding Codigo}" Width="150" ElementStyle="{StaticResource TextoCentralizadoEstoqueStyle}"/>
+                        <DataGridTextColumn Header="Dias para vencimento" Binding="{Binding DiasParaVencimento}" Width="170" ElementStyle="{StaticResource TextoCentralizadoEstoqueStyle}"/>
+                        <DataGridTextColumn Header="Fornecedor" Binding="{Binding Fornecedor}" Width="170" ElementStyle="{StaticResource TextoCentralizadoEstoqueStyle}"/>
+
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+                <TextBlock x:Name="TxtSemControleValidade"
+                           Text="&lt;nenhum controle de validade&gt;"
+                           Foreground="Gray"
+                           FontSize="14"
+                           HorizontalAlignment="Left"
+                           VerticalAlignment="Top"
+                           Margin="0,64,0,0"/>
+
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+
+</UserControl>

@@ -1,0 +1,151 @@
+<Window x:Class="Papelaria.ProdutoSelecaoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Selecione um produto"
+        Height="560"
+        Width="800"
+        WindowStartupLocation="CenterOwner"
+        Background="White"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        KeyDown="Window_KeyDown"
+        MouseLeftButtonDown="Window_MouseLeftButtonDown">
+
+    <Window.Resources>
+
+        <Style x:Key="CloseButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="16">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#EEEEEE"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotaoTopoStyle" TargetType="Button">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#C0C0C0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F5F5F5"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" Value="#B0B0B0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotaoOkStyle" TargetType="Button" BasedOn="{StaticResource BotaoTopoStyle}">
+            <Setter Property="Background" Value="#1296F3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#1296F3"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="24">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Cabeçalho -->
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="Selecione um produto" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center"/>
+            <Button Style="{StaticResource CloseButtonStyle}" Content="✕" HorizontalAlignment="Right" Click="BtnFechar_Click"/>
+        </Grid>
+
+        <!-- Busca + Ações -->
+        <Grid Grid.Row="1" Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="TxtBusca"
+                     Grid.Column="0"
+                     Height="36"
+                     Padding="10,0"
+                     VerticalContentAlignment="Center"
+                     FontSize="14"
+                     BorderBrush="#B0B0B0"
+                     Text="Localize o produto por código ou descrição"
+                     Foreground="Gray"
+                     GotFocus="TxtBusca_GotFocus"
+                     LostFocus="TxtBusca_LostFocus"
+                     TextChanged="TxtBusca_TextChanged"
+                     KeyDown="TxtBusca_KeyDown"/>
+
+            <Button Grid.Column="2" Style="{StaticResource BotaoOkStyle}" Content="Ok" Click="BtnOk_Click"/>
+            <Button Grid.Column="4" Style="{StaticResource BotaoTopoStyle}" Content="Novo - F5" Click="BtnNovo_Click"/>
+            <Button Grid.Column="6" x:Name="BtnEditar" Style="{StaticResource BotaoTopoStyle}" Content="Editar" IsEnabled="False" Click="BtnEditar_Click"/>
+
+        </Grid>
+
+        <!-- Lista -->
+        <DataGrid Grid.Row="2"
+                  x:Name="GridProdutos"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  HeadersVisibility="Column"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  GridLinesVisibility="Horizontal"
+                  BorderThickness="1"
+                  BorderBrush="#E0E0E0"
+                  RowHeight="34"
+                  SelectionChanged="GridProdutos_SelectionChanged"
+                  MouseDoubleClick="GridProdutos_MouseDoubleClick">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Código" Binding="{Binding Codigo}" Width="180"/>
+                <DataGridTextColumn Header="Produto" Binding="{Binding Nome}" Width="*"/>
+                <DataGridTextColumn Header="Preço" Binding="{Binding Preco, StringFormat=C2}" Width="120"/>
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+    </Grid>
+
+</Window>

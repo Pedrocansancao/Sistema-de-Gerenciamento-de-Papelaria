@@ -1,0 +1,319 @@
+<UserControl x:Class="Papelaria.ResumoRelatorioView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+
+        <Style x:Key="MenuSuspensoStyle" TargetType="ContextMenu">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContextMenu">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#000000" Opacity="0.15" BlurRadius="16" ShadowDepth="2"/>
+                            </Border.Effect>
+                            <StackPanel IsItemsHost="True"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ItemMenuStyle" TargetType="MenuItem">
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="MenuItem">
+                        <Border x:Name="ItemBorder" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="#F0F7FF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotaoFiltroTopoStyle" TargetType="Button">
+            <Setter Property="Height" Value="38"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderBrush" Value="#D0D0D0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="8"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F5F5F5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CartaoMetricaStyle" TargetType="RadioButton">
+            <Setter Property="Height" Value="76"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Borda"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="#D5D5D5"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="18,12">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Borda" Property="BorderBrush" Value="#1296F3"/>
+                                <Setter TargetName="Borda" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Borda" Property="Background" Value="#FAFAFA"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="TituloCartaoStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#555555"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+        </Style>
+
+        <Style x:Key="ValorCartaoStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+        </Style>
+
+        <Style x:Key="CabecalhoTabelaStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#666666"/>
+        </Style>
+
+        <Style x:Key="CelulaTabelaStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Título -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,16">
+            <TextBlock Text="📊" FontSize="16" Margin="0,0,8,0" VerticalAlignment="Center"/>
+            <TextBlock Text="Resumo" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <!-- Filtros -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,16">
+
+            <Button x:Name="BtnFiltroPeriodo" Style="{StaticResource BotaoFiltroTopoStyle}" Click="BtnFiltroPeriodo_Click">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="📅" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="TxtPeriodoSelecionado" Text="Últimos 90 dias"/>
+                    <TextBlock Text="  ⌄" Margin="8,0,0,0"/>
+                </StackPanel>
+                <Button.ContextMenu>
+                    <ContextMenu x:Name="MenuPeriodo" Placement="Bottom" Style="{StaticResource MenuSuspensoStyle}">
+                        <MenuItem Header="Todo Período" Style="{StaticResource ItemMenuStyle}" Click="FiltroPeriodo_Click" Tag="TodoPeriodo"/>
+                        <MenuItem Header="Hoje" Style="{StaticResource ItemMenuStyle}" Click="FiltroPeriodo_Click" Tag="Hoje"/>
+                        <MenuItem Header="Ontem" Style="{StaticResource ItemMenuStyle}" Click="FiltroPeriodo_Click" Tag="Ontem"/>
+                        <MenuItem Header="Últimos 7 dias" Style="{StaticResource ItemMenuStyle}" Click="FiltroPeriodo_Click" Tag="Ultimos7"/>
+                        <MenuItem Header="Últimos 30 dias" Style="{StaticResource ItemMenuStyle}" Click="FiltroPeriodo_Click" Tag="Ultimos30"/>
+                        <MenuItem Header="✓ Últimos 90 dias" Style="{StaticResource ItemMenuStyle}" Click="FiltroPeriodo_Click" Tag="Ultimos90"/>
+                        <MenuItem Header="Este Ano" Style="{StaticResource ItemMenuStyle}" Click="FiltroPeriodo_Click" Tag="EsteAno"/>
+                        <MenuItem Header="Escolher Período" Style="{StaticResource ItemMenuStyle}" Click="FiltroPeriodo_Click" Tag="Escolher"/>
+                    </ContextMenu>
+                </Button.ContextMenu>
+            </Button>
+
+        </StackPanel>
+
+        <!-- Cartões de métrica -->
+        <Grid Grid.Row="2" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <RadioButton x:Name="CartaoFaturamento" Grid.Column="0" Style="{StaticResource CartaoMetricaStyle}" GroupName="Metrica" IsChecked="True" Checked="CartaoMetrica_Checked" Tag="Faturamento">
+                <StackPanel>
+                    <TextBlock Text="Faturamento" Style="{StaticResource TituloCartaoStyle}"/>
+                    <TextBlock x:Name="TxtValorFaturamento" Text="R$ 0,00" Style="{StaticResource ValorCartaoStyle}"/>
+                </StackPanel>
+            </RadioButton>
+
+            <RadioButton x:Name="CartaoQuantVendas" Grid.Column="2" Style="{StaticResource CartaoMetricaStyle}" GroupName="Metrica" Checked="CartaoMetrica_Checked" Tag="QuantVendas">
+                <StackPanel>
+                    <TextBlock Text="Quant. de Vendas" Style="{StaticResource TituloCartaoStyle}"/>
+                    <TextBlock x:Name="TxtValorQuantVendas" Text="0" Style="{StaticResource ValorCartaoStyle}"/>
+                </StackPanel>
+            </RadioButton>
+
+            <RadioButton x:Name="CartaoTicketMedio" Grid.Column="4" Style="{StaticResource CartaoMetricaStyle}" GroupName="Metrica" Checked="CartaoMetrica_Checked" Tag="TicketMedio">
+                <StackPanel>
+                    <TextBlock Text="Ticket Médio" Style="{StaticResource TituloCartaoStyle}"/>
+                    <TextBlock x:Name="TxtValorTicketMedio" Text="R$ 0,00" Style="{StaticResource ValorCartaoStyle}"/>
+                </StackPanel>
+            </RadioButton>
+
+            <RadioButton x:Name="CartaoLucroBruto" Grid.Column="6" Style="{StaticResource CartaoMetricaStyle}" GroupName="Metrica" Checked="CartaoMetrica_Checked" Tag="LucroBruto">
+                <StackPanel>
+                    <TextBlock Text="Lucro Bruto" Style="{StaticResource TituloCartaoStyle}"/>
+                    <TextBlock x:Name="TxtValorLucroBruto" Text="R$ 0,00" Style="{StaticResource ValorCartaoStyle}"/>
+                </StackPanel>
+            </RadioButton>
+
+        </Grid>
+
+        <!-- Gráfico -->
+        <Border Grid.Row="3" BorderBrush="#D5D5D5" BorderThickness="1" CornerRadius="8" Padding="20,16" Margin="0,0,0,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Eixo Y -->
+                <StackPanel x:Name="PainelEixoY" Grid.Column="0" Width="50" Margin="0,0,10,26"/>
+
+                <!-- Barras -->
+                <Grid Grid.Column="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="180"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <ItemsControl x:Name="ListaBarras" Grid.Row="0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Rows="1" VerticalAlignment="Bottom"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                    </ItemsControl>
+
+                    <ItemsControl x:Name="ListaRotulosHora" Grid.Row="1" Margin="0,6,0,0">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Rows="1"/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding}" FontSize="11" Foreground="#888888" HorizontalAlignment="Center"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                </Grid>
+
+            </Grid>
+        </Border>
+
+        <!-- Tabela -->
+        <Border Grid.Row="4" BorderBrush="#D5D5D5" BorderThickness="1" CornerRadius="8">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <DataGrid x:Name="GridResumo"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="Horizontal"
+                          HorizontalGridLinesBrush="#EAEAEA"
+                          BorderThickness="0"
+                          Background="White"
+                          RowBackground="White"
+                          RowHeaderWidth="0"
+                          RowHeight="44"
+                          SelectionMode="Single">
+
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="White"/>
+                            <Setter Property="BorderBrush" Value="#EAEAEA"/>
+                            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                            <Setter Property="Padding" Value="16,10"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                            <Setter Property="ContentTemplate">
+                                <Setter.Value>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding}" Style="{StaticResource CabecalhoTabelaStyle}"/>
+                                    </DataTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+
+                    <DataGrid.CellStyle>
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Padding" Value="16,0"/>
+                            <Setter Property="Background" Value="Transparent"/>
+                        </Style>
+                    </DataGrid.CellStyle>
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Hora" Binding="{Binding Hora}" Width="*"/>
+                        <DataGridTextColumn Header="Vendas" Binding="{Binding Vendas}" Width="*"/>
+                        <DataGridTextColumn Header="Ticket Médio" Binding="{Binding TicketMedioExibicao}" Width="*"/>
+                        <DataGridTextColumn Header="Lucro Bruto" Binding="{Binding LucroBrutoExibicao}" Width="*"/>
+                        <DataGridTextColumn Header="Faturamento" Binding="{Binding FaturamentoExibicao}" Width="*"/>
+                    </DataGrid.Columns>
+
+                </DataGrid>
+            </ScrollViewer>
+        </Border>
+
+    </Grid>
+
+</UserControl>

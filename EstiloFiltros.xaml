@@ -1,0 +1,159 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- ============================================================
+         Estilo único dos FILTROS (Estoque, Produtos, Fornecedores, Clientes):
+         botão "Filtro", cartão que abre embaixo dele e as opções.
+         ============================================================ -->
+
+    <!-- Botão "⚙ Filtro": fica azul claro enquanto o filtro está aberto -->
+    <Style x:Key="BotaoFiltroProStyle" TargetType="ToggleButton">
+        <Setter Property="Height" Value="42"/>
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="Foreground" Value="#1E293B"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="BorderBrush" Value="#94A3B8"/>
+        <Setter Property="BorderThickness" Value="1.5"/>
+        <Setter Property="Padding" Value="20,0"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="Fundo"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="21">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Fundo" Property="Background" Value="#F1F5F9"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Fundo" Property="Background" Value="#EAF4FE"/>
+                            <Setter TargetName="Fundo" Property="BorderBrush" Value="#1296F3"/>
+                            <Setter Property="Foreground" Value="#0B7FD6"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Cartão branco com cantos arredondados e sombra (a margem deixa a sombra aparecer) -->
+    <Style x:Key="CartaoFiltroStyle" TargetType="Border">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderBrush" Value="#CBD2DB"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="12"/>
+        <Setter Property="Padding" Value="8"/>
+        <Setter Property="MinWidth" Value="300"/>
+        <Setter Property="Margin" Value="0,6,18,18"/>
+        <Setter Property="Effect">
+            <Setter.Value>
+                <DropShadowEffect Color="#000000" Opacity="0.20" BlurRadius="18" ShadowDepth="3"/>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- Título do grupo ("MOSTRAR") -->
+    <Style x:Key="TituloFiltroStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="FontWeight" Value="Bold"/>
+        <Setter Property="Foreground" Value="#64748B"/>
+        <Setter Property="Margin" Value="12,8,12,6"/>
+    </Style>
+
+    <!-- Opção do filtro: bolinha azul quando marcada, linha inteira clicável -->
+    <Style x:Key="OpcaoFiltroStyle" TargetType="RadioButton">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="Foreground" Value="#1E293B"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Margin" Value="0,0,0,2"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="Fundo" Background="Transparent" CornerRadius="8" Padding="12,11">
+                        <StackPanel Orientation="Horizontal">
+                            <Grid Width="22" Height="22" Margin="0,0,14,0" VerticalAlignment="Center">
+                                <Ellipse x:Name="Anel" Stroke="#94A3B8" StrokeThickness="2" Fill="White"/>
+                                <Ellipse x:Name="Ponto" Width="10" Height="10" Fill="#1296F3" Visibility="Collapsed"/>
+                            </Grid>
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Fundo" Property="Background" Value="#EAF4FE"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Fundo" Property="Background" Value="#E3F1FD"/>
+                            <Setter TargetName="Anel" Property="Stroke" Value="#1296F3"/>
+                            <Setter TargetName="Ponto" Property="Visibility" Value="Visible"/>
+                            <Setter Property="Foreground" Value="#0B7FD6"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ===== Versão em MENU (para filtros feitos com ContextMenu + MenuItem marcável) ===== -->
+
+    <Style x:Key="MenuFiltroStyle" TargetType="ContextMenu">
+        <Setter Property="Background" Value="White"/>
+        <Setter Property="BorderBrush" Value="#CBD2DB"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="8"/>
+        <Setter Property="HasDropShadow" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ContextMenu">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="12"
+                            Padding="{TemplateBinding Padding}"
+                            MinWidth="300">
+                        <Border.Effect>
+                            <DropShadowEffect Color="#000000" Opacity="0.20" BlurRadius="18" ShadowDepth="3"/>
+                        </Border.Effect>
+                        <StackPanel IsItemsHost="True"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="ItemMenuFiltroStyle" TargetType="MenuItem">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="Foreground" Value="#1E293B"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="MenuItem">
+                    <Border x:Name="Fundo" Background="{TemplateBinding Background}" CornerRadius="8" Padding="12,11" Margin="0,0,0,2">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="Marca" Text="✓" FontWeight="Bold" Foreground="#1296F3" Width="26" Visibility="Hidden" VerticalAlignment="Center"/>
+                            <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Marca" Property="Visibility" Value="Visible"/>
+                            <Setter Property="Foreground" Value="#0B7FD6"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                        </Trigger>
+                        <Trigger Property="IsHighlighted" Value="True">
+                            <Setter TargetName="Fundo" Property="Background" Value="#EAF4FE"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

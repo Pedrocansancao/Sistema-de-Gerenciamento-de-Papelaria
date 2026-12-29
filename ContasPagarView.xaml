@@ -1,0 +1,599 @@
+<UserControl x:Class="Papelaria.ContasPagarView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             UseLayoutRounding="True"
+             SnapsToDevicePixels="True"
+             TextOptions.TextFormattingMode="Display"
+             TextOptions.TextRenderingMode="ClearType">
+
+    <UserControl.Resources>
+
+        <!-- ===================== MENUS ===================== -->
+
+        <Style x:Key="MenuSuspensoStyle" TargetType="ContextMenu">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#CBD2DB"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ContextMenu">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10"
+                                Padding="{TemplateBinding Padding}">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#000000" Opacity="0.18" BlurRadius="16" ShadowDepth="2"/>
+                            </Border.Effect>
+                            <StackPanel IsItemsHost="True"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ItemMenuStyle" TargetType="MenuItem">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="MinWidth" Value="160"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="MenuItem">
+                        <Border x:Name="ItemBorder" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsHighlighted" Value="True">
+                                <Setter TargetName="ItemBorder" Property="Background" Value="#EAF4FE"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ItemMenuExcluirStyle" TargetType="MenuItem" BasedOn="{StaticResource ItemMenuStyle}">
+            <Setter Property="Foreground" Value="#D32F2F"/>
+        </Style>
+
+        <!-- ===================== BARRA DE BUSCA ===================== -->
+
+        <Style x:Key="BotaoAdicionarStyle" TargetType="Button">
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Background" Value="#1296F3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="23">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#0D7FD1"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CampoBuscaStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Padding" Value="8,0"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="FontSize" Value="16"/>
+        </Style>
+
+        <Style x:Key="BotaoFiltroStyle" TargetType="Button">
+            <Setter Property="Width" Value="46"/>
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#94A3B8"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="23">
+                            <TextBlock Text="▽" FontSize="16" Foreground="#334155" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F1F5F9"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ===================== FILTRO DE PERÍODO ===================== -->
+
+        <Style x:Key="BotaoPeriodoStyle" TargetType="Button">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#0B7FD6"/>
+            <Setter Property="BorderBrush" Value="#1296F3"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="23"
+                                Padding="20,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F0F7FF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ItemPeriodoStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Fundo" Background="{TemplateBinding Background}" CornerRadius="6" Padding="12,10">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Fundo" Property="Background" Value="#EAF4FE"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ===================== BOTÕES DA TABELA ===================== -->
+
+        <Style x:Key="LinkAcaoStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#1296F3"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <TextBlock x:Name="Texto"
+                                   Text="{TemplateBinding Content}"
+                                   Foreground="{TemplateBinding Foreground}"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Texto" Property="TextDecorations" Value="Underline"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotaoOpcoesLinhaStyle" TargetType="Button">
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#64748B"/>
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="16">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#E2E8F0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- ===================== TABELA ===================== -->
+
+        <Style x:Key="DataGridContasStyle" TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="RowHeaderWidth" Value="0"/>
+            <Setter Property="ColumnHeaderHeight" Value="48"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="#0F172A"/>
+        </Style>
+
+        <!-- Cabeçalho: fundo cinza-azulado e linha fina separando as colunas -->
+        <Style x:Key="CabecalhoContasStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#EEF2F7"/>
+            <Setter Property="Foreground" Value="#475569"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14.5"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="BorderBrush" Value="#CBD2DB"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridColumnHeader">
+                        <Grid>
+                            <Border Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}">
+                                <ContentPresenter Margin="{TemplateBinding Padding}"
+                                                  VerticalAlignment="Center"
+                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"/>
+                            </Border>
+                            <!-- Alças invisíveis nas bordas: arraste para aumentar ou diminuir a coluna -->
+                            <Thumb x:Name="PART_LeftHeaderGripper" HorizontalAlignment="Left" Width="6" Cursor="SizeWE">
+                                <Thumb.Template>
+                                    <ControlTemplate TargetType="Thumb">
+                                        <Border Background="Transparent"/>
+                                    </ControlTemplate>
+                                </Thumb.Template>
+                            </Thumb>
+                            <Thumb x:Name="PART_RightHeaderGripper" HorizontalAlignment="Right" Width="6" Cursor="SizeWE">
+                                <Thumb.Template>
+                                    <ControlTemplate TargetType="Thumb">
+                                        <Border Background="Transparent"/>
+                                    </ControlTemplate>
+                                </Thumb.Template>
+                            </Thumb>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CabecalhoDireitaStyle" TargetType="DataGridColumnHeader" BasedOn="{StaticResource CabecalhoContasStyle}">
+            <Setter Property="HorizontalContentAlignment" Value="Right"/>
+        </Style>
+
+        <Style x:Key="CabecalhoCentroStyle" TargetType="DataGridColumnHeader" BasedOn="{StaticResource CabecalhoContasStyle}">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+
+        <!-- Célula: linha fina à direita e embaixo -->
+        <Style x:Key="CelulaContasStyle" TargetType="DataGridCell">
+            <Setter Property="Foreground" Value="#0F172A"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="BorderBrush" Value="#E1E5EB"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="DataGridCell">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter Margin="{TemplateBinding Padding}"
+                                              VerticalAlignment="Center"
+                                              HorizontalAlignment="Stretch"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Linha: zebrada suave, destaque ao passar o mouse e ao selecionar -->
+        <Style x:Key="RowContasStyle" TargetType="DataGridRow">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#0F172A"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Style.Triggers>
+                <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                    <Setter Property="Background" Value="#F8FAFC"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F0F7FE"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#DCEBFB"/>
+                    <Setter Property="Foreground" Value="#0F172A"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="CelulaTextoStyle" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <!-- Passando o mouse, mostra o texto completo -->
+            <Setter Property="ToolTip" Value="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+        </Style>
+
+        <Style x:Key="CelulaNumeroStyle" TargetType="TextBlock" BasedOn="{StaticResource CelulaTextoStyle}">
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+        </Style>
+
+        <Style x:Key="CelulaValorStyle" TargetType="TextBlock" BasedOn="{StaticResource CelulaNumeroStyle}">
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Título -->
+        <TextBlock Text="Contas a Pagar"
+                   Grid.Row="0"
+                   FontSize="34"
+                   FontWeight="Bold"
+                   Margin="0,0,0,18"/>
+
+        <!-- Barra de busca -->
+        <Grid Grid.Row="1" Margin="0,0,0,18">
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+
+                <Button x:Name="BtnAdicionar" Style="{StaticResource BotaoAdicionarStyle}" Content="+" Click="BtnAdicionar_Click" Margin="0,0,12,0"/>
+
+                <Border BorderBrush="#94A3B8" BorderThickness="1.5" CornerRadius="23" Width="400" Height="46" Background="White">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="🔍" Margin="16,0,6,0" VerticalAlignment="Center" FontSize="15" Foreground="#64748B"/>
+                        <TextBox Grid.Column="1" x:Name="TxtBusca" Style="{StaticResource CampoBuscaStyle}" TextChanged="TxtBusca_TextChanged"/>
+                    </Grid>
+                </Border>
+
+                <Button x:Name="BtnFiltro" Style="{StaticResource BotaoFiltroStyle}" Margin="10,0,0,0" Click="BtnFiltro_Click">
+                    <Button.ContextMenu>
+                        <ContextMenu x:Name="MenuFiltro" Placement="Bottom" Style="{StaticResource MenuSuspensoStyle}">
+                            <MenuItem Header="Todas" Style="{StaticResource ItemMenuStyle}" Click="FiltroStatus_Click" Tag="{x:Null}"/>
+                            <MenuItem Header="Vencidas" Style="{StaticResource ItemMenuStyle}" Click="FiltroStatus_Click" Tag="Vencida"/>
+                            <MenuItem Header="A vencer" Style="{StaticResource ItemMenuStyle}" Click="FiltroStatus_Click" Tag="AVencer"/>
+                            <MenuItem Header="Pagas" Style="{StaticResource ItemMenuStyle}" Click="FiltroStatus_Click" Tag="Paga"/>
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+
+                <!-- Filtro de período (semana, mês, ano ou datas escolhidas) -->
+                <Button x:Name="BtnPeriodo" Style="{StaticResource BotaoPeriodoStyle}" Margin="10,0,0,0" Click="BtnPeriodo_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="📅" Margin="0,0,10,0"/>
+                        <TextBlock x:Name="TxtPeriodo" Text="Todo Período"/>
+                        <TextBlock Text="▾" Margin="10,0,0,0"/>
+                    </StackPanel>
+                </Button>
+
+                <Popup x:Name="PopupPeriodo"
+                       PlacementTarget="{Binding ElementName=BtnPeriodo}"
+                       Placement="Bottom"
+                       VerticalOffset="6"
+                       StaysOpen="False"
+                       AllowsTransparency="True">
+                    <Border Background="White" BorderBrush="#CBD2DB" BorderThickness="1"
+                            CornerRadius="10" MinWidth="240" Margin="0,0,14,14">
+                        <Border.Effect>
+                            <DropShadowEffect BlurRadius="16" ShadowDepth="2" Opacity="0.22"/>
+                        </Border.Effect>
+                        <StackPanel x:Name="MenuPeriodo" Margin="0,6"/>
+                    </Border>
+                </Popup>
+
+            </StackPanel>
+
+        </Grid>
+
+        <!-- Tabela -->
+        <Border Grid.Row="2" BorderBrush="#CBD2DB" BorderThickness="1,1,1,0" Background="White">
+
+            <Grid>
+
+                <DataGrid x:Name="GridContasPagar"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          CanUserResizeColumns="True"
+                          CanUserReorderColumns="False"
+                          CanUserSortColumns="False"
+                          IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="None"
+                          BorderThickness="0"
+                          RowHeight="54"
+                          AlternationCount="2"
+                          SelectionMode="Single"
+                          SelectionUnit="FullRow"
+                          Style="{StaticResource DataGridContasStyle}"
+                          ColumnHeaderStyle="{StaticResource CabecalhoContasStyle}"
+                          CellStyle="{StaticResource CelulaContasStyle}"
+                          RowStyle="{StaticResource RowContasStyle}"
+                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto"
+                          MouseDoubleClick="GridContasPagar_MouseDoubleClick">
+
+                    <DataGrid.Columns>
+
+                        <!-- Menu de 3 pontinhos (Editar / Excluir) -->
+                        <DataGridTemplateColumn Header="" Width="48" CanUserResize="False">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button HorizontalAlignment="Center" Style="{StaticResource BotaoOpcoesLinhaStyle}" Tag="{Binding}" Click="BtnOpcoesLinha_Click">
+                                        <Button.Content>
+                                            <StackPanel>
+                                                <Ellipse Width="4" Height="4" Fill="#64748B" Margin="0,0,0,3"/>
+                                                <Ellipse Width="4" Height="4" Fill="#64748B" Margin="0,0,0,3"/>
+                                                <Ellipse Width="4" Height="4" Fill="#64748B"/>
+                                            </StackPanel>
+                                        </Button.Content>
+                                        <Button.ContextMenu>
+                                            <ContextMenu Placement="Bottom" Style="{StaticResource MenuSuspensoStyle}">
+                                                <MenuItem Header="Editar" Style="{StaticResource ItemMenuStyle}" Click="MenuEditarConta_Click"/>
+                                                <MenuItem Header="Excluir Conta" Style="{StaticResource ItemMenuExcluirStyle}" Click="MenuExcluirConta_Click"/>
+                                            </ContextMenu>
+                                        </Button.ContextMenu>
+                                    </Button>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTemplateColumn Header="Ação" Width="90" HeaderStyle="{StaticResource CabecalhoCentroStyle}">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Style="{StaticResource LinkAcaoStyle}" Content="{Binding AcaoTexto}" Click="BtnAcaoLinha_Click" Tag="{Binding}"/>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- Status em "etiqueta" colorida -->
+                        <DataGridTemplateColumn Header="Status" Width="140">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border HorizontalAlignment="Left" CornerRadius="13" Padding="12,4">
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Setter Property="Background" Value="#E6F4EA"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding StatusTexto}" Value="Vencida">
+                                                        <Setter Property="Background" Value="#FDECEA"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding StatusTexto}" Value="A vencer">
+                                                        <Setter Property="Background" Value="#FFF3E0"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </Border.Style>
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="●" FontSize="10" VerticalAlignment="Center" Margin="0,1,7,0">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="#2E7D32"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding StatusTexto}" Value="Vencida">
+                                                                <Setter Property="Foreground" Value="#C62828"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding StatusTexto}" Value="A vencer">
+                                                                <Setter Property="Foreground" Value="#E65100"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding StatusTexto}" FontSize="14.5" FontWeight="SemiBold" VerticalAlignment="Center">
+                                                <TextBlock.Style>
+                                                    <Style TargetType="TextBlock">
+                                                        <Setter Property="Foreground" Value="#2E7D32"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding StatusTexto}" Value="Vencida">
+                                                                <Setter Property="Foreground" Value="#C62828"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding StatusTexto}" Value="A vencer">
+                                                                <Setter Property="Foreground" Value="#E65100"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </TextBlock.Style>
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <DataGridTextColumn Header="Vencimento" Binding="{Binding VencimentoExibicao}" Width="130" ElementStyle="{StaticResource CelulaTextoStyle}"/>
+
+                        <DataGridTextColumn Header="Valor" Binding="{Binding ValorExibicao}" Width="134"
+                                            HeaderStyle="{StaticResource CabecalhoDireitaStyle}"
+                                            ElementStyle="{StaticResource CelulaValorStyle}"/>
+
+                        <DataGridTextColumn Header="Referente a" Binding="{Binding ReferenteA}" Width="210" ElementStyle="{StaticResource CelulaTextoStyle}"/>
+
+                        <DataGridTextColumn Header="Fornecedor" Binding="{Binding Fornecedor}" Width="160" ElementStyle="{StaticResource CelulaTextoStyle}"/>
+
+                        <DataGridTextColumn Header="Tipo" Binding="{Binding Tipo}" Width="165" ElementStyle="{StaticResource CelulaTextoStyle}"/>
+
+                        <DataGridTextColumn Header="Dias" Binding="{Binding Dias}" Width="64"
+                                            HeaderStyle="{StaticResource CabecalhoDireitaStyle}"
+                                            ElementStyle="{StaticResource CelulaNumeroStyle}"/>
+
+                        <DataGridTextColumn Header="Mês" Binding="{Binding MesExibicao}" Width="96"
+                                            HeaderStyle="{StaticResource CabecalhoCentroStyle}"
+                                            ElementStyle="{StaticResource CelulaTextoStyle}"/>
+
+                        <DataGridTextColumn Header="Semana" Binding="{Binding SemanaExibicao}" Width="150" ElementStyle="{StaticResource CelulaTextoStyle}"/>
+
+                        <DataGridTextColumn Header="Pago em" Binding="{Binding PagoEmExibicao}" Width="120" ElementStyle="{StaticResource CelulaTextoStyle}"/>
+
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+                <!-- Mensagem quando não há contas -->
+                <TextBlock Text="Nenhuma conta encontrada."
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Top"
+                           Margin="0,110,0,0"
+                           FontSize="17"
+                           Foreground="#94A3B8"
+                           IsHitTestVisible="False">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Items.Count, ElementName=GridContasPagar}" Value="0">
+                                    <Setter Property="Visibility" Value="Visible"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+
+            </Grid>
+
+        </Border>
+
+        <!-- Total -->
+        <Border Grid.Row="3" BorderBrush="#CBD2DB" BorderThickness="1" Padding="24,16" Background="#F8FAFC">
+            <TextBlock HorizontalAlignment="Right" VerticalAlignment="Center" FontWeight="Bold">
+                <Run Text="Total  " FontSize="18" Foreground="#475569"/>
+                <Run x:Name="TxtTotalContas" Text="R$ 0,00" FontSize="26" Foreground="#1E67D6"/>
+            </TextBlock>
+        </Border>
+
+    </Grid>
+
+</UserControl>

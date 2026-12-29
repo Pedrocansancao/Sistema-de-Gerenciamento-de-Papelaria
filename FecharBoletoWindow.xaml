@@ -1,0 +1,129 @@
+<Window x:Class="Papelaria.FecharBoletoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Fechar Boleto"
+        Height="560"
+        Width="800"
+        WindowStartupLocation="CenterOwner"
+        Background="White">
+
+    <Window.Resources>
+
+        <Style x:Key="BotaoBaixarStyle" TargetType="Button">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Background" Value="#1296F3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#0D7FD1"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DataGridBoletoStyle" TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#F7F8FA"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#E3E3E3"/>
+            <Setter Property="VerticalGridLinesBrush" Value="Transparent"/>
+            <Setter Property="RowHeaderWidth" Value="0"/>
+            <Setter Property="ColumnHeaderHeight" Value="40"/>
+        </Style>
+
+        <Style x:Key="ColumnHeaderBoletoStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#F5F6F8"/>
+            <Setter Property="Foreground" Value="#555555"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        </Style>
+
+        <Style x:Key="RowBoletoStyle" TargetType="DataGridRow">
+            <Setter Property="Background" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F0F7FF"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="24">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Fechar Boleto" FontSize="24" FontWeight="Bold" Margin="0,0,0,4"/>
+        <TextBlock Grid.Row="1" Text="Clientes com boleto em aberto. Ao clicar em &quot;Baixar&quot;, o valor é lançado como recebido no caixa atual."
+                   FontSize="13" Foreground="#666666" TextWrapping="Wrap" Margin="0,0,0,16"/>
+
+        <TextBlock x:Name="TxtSemBoletos"
+                   Grid.Row="2"
+                   Text="&lt;nenhum boleto em aberto&gt;"
+                   Foreground="Gray"
+                   FontSize="14"
+                   HorizontalAlignment="Center"
+                   Margin="0,40,0,0"/>
+
+        <DataGrid x:Name="GridBoletos"
+                  Grid.Row="2"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  IsReadOnly="True"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal"
+                  BorderThickness="1"
+                  BorderBrush="#D5D5D5"
+                  RowHeight="44"
+                  Style="{StaticResource DataGridBoletoStyle}"
+                  ColumnHeaderStyle="{StaticResource ColumnHeaderBoletoStyle}"
+                  RowStyle="{StaticResource RowBoletoStyle}">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Nº" Binding="{Binding Numero}" Width="60"/>
+                <DataGridTextColumn Header="Cliente" Binding="{Binding EmpresaNome}" Width="*"/>
+                <DataGridTextColumn Header="Data da Venda" Binding="{Binding DataVendaExibicao}" Width="130"/>
+                <DataGridTextColumn Header="Dias em Aberto" Binding="{Binding DiasEmAberto}" Width="120"/>
+                <DataGridTextColumn Header="Valor" Binding="{Binding ValorExibicao}" Width="120"/>
+                <DataGridTemplateColumn Header="" Width="110">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Baixar"
+                                    Style="{StaticResource BotaoBaixarStyle}"
+                                    Click="BtnBaixarBoleto_Click"
+                                    Tag="{Binding}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,16,0,0">
+            <TextBlock Text="Total em aberto: " FontWeight="Bold" FontSize="14" VerticalAlignment="Center"/>
+            <TextBlock x:Name="TxtTotalAberto" Text="R$ 0,00" FontWeight="Bold" FontSize="14" Foreground="#E11D2E" VerticalAlignment="Center"/>
+        </StackPanel>
+
+    </Grid>
+
+</Window>

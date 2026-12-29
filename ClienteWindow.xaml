@@ -1,0 +1,133 @@
+<Window x:Class="Papelaria.ClienteWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Clientes"
+        Height="560"
+        Width="940"
+        WindowStartupLocation="CenterOwner"
+        Background="White"
+        KeyDown="Window_KeyDown">
+
+    <Window.Resources>
+
+        <Style x:Key="TopButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="16">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===================== BARRA DE BUSCA ===================== -->
+
+        <Grid Grid.Row="0" Margin="0,0,0,14">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="90"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="100"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="90"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBox x:Name="TxtBusca"
+                     Grid.Column="0"
+                     Height="36"
+                     Padding="10,0"
+                     VerticalContentAlignment="Center"
+                     FontSize="14"
+                     BorderBrush="#B0B0B0"
+                     Text="Localize por nome, código, rg, cpf, telefone ou celular"
+                     Foreground="Gray"
+                     GotFocus="TxtBusca_GotFocus"
+                     LostFocus="TxtBusca_LostFocus"
+                     TextChanged="TxtBusca_TextChanged"
+                     KeyDown="TxtBusca_KeyDown"/>
+
+            <Button Grid.Column="2"
+                    Style="{StaticResource TopButtonStyle}"
+                    Background="#1296F3"
+                    Foreground="White"
+                    BorderBrush="#1296F3"
+                    Content="Ok"
+                    Click="BtnOk_Click"/>
+
+            <Button Grid.Column="4"
+                    Style="{StaticResource TopButtonStyle}"
+                    Background="White"
+                    Foreground="Black"
+                    BorderBrush="#C0C0C0"
+                    Content="Novo - F5"
+                    Click="BtnNovo_Click"/>
+
+            <Button Grid.Column="6"
+                    Style="{StaticResource TopButtonStyle}"
+                    Background="White"
+                    Foreground="Black"
+                    BorderBrush="#C0C0C0"
+                    Content="Editar"
+                    Click="BtnEditar_Click"/>
+
+        </Grid>
+
+        <!-- ===================== LISTA DE CLIENTES ===================== -->
+
+        <DataGrid Grid.Row="1"
+                  x:Name="GridClientes"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  HeadersVisibility="Column"
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  GridLinesVisibility="Horizontal"
+                  BorderThickness="1"
+                  BorderBrush="#E0E0E0"
+                  RowHeight="38"
+                  MouseDoubleClick="GridClientes_MouseDoubleClick">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Nome" Binding="{Binding Nome}" Width="*"/>
+                <DataGridTextColumn Header="Código" Binding="{Binding Codigo}" Width="90"/>
+                <DataGridTextColumn Header="Crédito" Binding="{Binding Credito}" Width="110"/>
+                <DataGridTextColumn Header="Data Nasc." Binding="{Binding DataNascimentoExibicao}" Width="110"/>
+                <DataGridTextColumn Header="RG" Binding="{Binding RgExibicao}" Width="130"/>
+                <DataGridTextColumn Header="CPF/CNPJ" Binding="{Binding CpfCnpjExibicao}" Width="150"/>
+            </DataGrid.Columns>
+
+        </DataGrid>
+
+    </Grid>
+
+</Window>

@@ -1,0 +1,196 @@
+<UserControl x:Class="Papelaria.CadastroFornecedorView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Background="#EDF0F5"
+        KeyDown="UserControl_KeyDown">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="EstiloFormulario.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Campo que só aceita números (Telefone, CNPJ, I.E.) -->
+            <Style x:Key="CampoNumericoStyle" TargetType="TextBox" BasedOn="{StaticResource CampoStyle}">
+                <EventSetter Event="PreviewTextInput" Handler="TxtNumerico_PreviewTextInput"/>
+                <EventSetter Event="DataObject.Pasting" Handler="TxtNumerico_Pasting"/>
+            </Style>
+
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===================== FAIXA DO TOPO ===================== -->
+        <Border Grid.Row="0" Padding="32,20">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#1B2A47" Offset="0"/>
+                    <GradientStop Color="#24407A" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Width="46" Height="46" CornerRadius="12" Background="#26FFFFFF">
+                    <TextBlock Text="&#xE716;" FontFamily="Segoe MDL2 Assets" FontSize="21"
+                               Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+
+                <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="Cadastro de fornecedor" FontSize="21" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="Preencha os dados do fornecedor. Campos com * são obrigatórios."
+                               FontSize="12.5" Foreground="#B6C2DA" Margin="0,2,0,0"/>
+                </StackPanel>
+
+                <Button Grid.Column="2" Style="{StaticResource CloseButtonStyle}" Content="&#xE711;"
+                        VerticalAlignment="Center" Click="BtnFechar_Click" ToolTip="Fechar (Esc)"/>
+            </Grid>
+        </Border>
+
+        <!-- ===================== FORMULÁRIO ===================== -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      Focusable="False" FocusVisualStyle="{x:Null}">
+            <StackPanel Margin="32,24,26,10">
+
+                <!-- ============ DADOS DO FORNECEDOR ============ -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Border Style="{StaticResource AcentoSecaoStyle}"/>
+                            <TextBlock Text="DADOS DO FORNECEDOR" Style="{StaticResource SecaoTituloStyle}"/>
+                        </StackPanel>
+                        <Border Style="{StaticResource DivisorStyle}"/>
+
+                        <!-- Nome -->
+                        <StackPanel Margin="0,0,0,14">
+                            <TextBlock Style="{StaticResource LabelStyle}">
+                                <Run Text="Nome"/><Run Text=" *" Foreground="#E11D2E"/>
+                            </TextBlock>
+                            <TextBox x:Name="TxtNome" Style="{StaticResource CampoStyle}"/>
+                        </StackPanel>
+
+                        <!-- Telefone -->
+                        <StackPanel HorizontalAlignment="Left" Width="280">
+                            <TextBlock Text="Telefone" Style="{StaticResource LabelStyle}"/>
+                            <TextBox x:Name="TxtTelefone" Style="{StaticResource CampoNumericoStyle}"
+                                     TextChanged="TxtTelefone_TextChanged"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- ============ DADOS FISCAIS ============ -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Border Style="{StaticResource AcentoSecaoStyle}"/>
+                            <TextBlock Text="DADOS FISCAIS" Style="{StaticResource SecaoTituloStyle}"/>
+                        </StackPanel>
+                        <Border Style="{StaticResource DivisorStyle}"/>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="20"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- CNPJ + Não é contribuinte de ICMS -->
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="CNPJ" Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="TxtCnpj" Style="{StaticResource CampoNumericoStyle}"
+                                         TextChanged="TxtCnpj_TextChanged"/>
+
+                                <CheckBox x:Name="ChkNaoContribuinteIcms" Margin="0,14,0,0"
+                                          Content="Não é contribuinte de ICMS"
+                                          Checked="AtualizarTravaIe" Unchecked="AtualizarTravaIe"/>
+                            </StackPanel>
+
+                            <!-- I.E. + Isento de IE + Regime especial de ICMS -->
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="I.E." Style="{StaticResource LabelStyle}"/>
+                                <TextBox x:Name="TxtIe" Style="{StaticResource CampoNumericoStyle}"/>
+
+                                <WrapPanel Margin="0,14,0,0">
+                                    <CheckBox x:Name="ChkIsentoIe" Margin="0,0,24,8"
+                                              Content="Isento de IE"
+                                              Checked="AtualizarTravaIe" Unchecked="AtualizarTravaIe"/>
+                                    <CheckBox x:Name="ChkRegimeEspecialIcms" Margin="0,0,0,8"
+                                              Content="Regime especial de ICMS"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- ============ ENDEREÇO E CONTATO ============ -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Border Style="{StaticResource AcentoSecaoStyle}"/>
+                            <TextBlock Text="ENDEREÇO E CONTATO" Style="{StaticResource SecaoTituloStyle}"/>
+                        </StackPanel>
+                        <Border Style="{StaticResource DivisorStyle}"/>
+
+                        <!-- Endereço -->
+                        <StackPanel Margin="0,0,0,14">
+                            <TextBlock Text="Endereço" Style="{StaticResource LabelStyle}"/>
+                            <TextBox x:Name="TxtEndereco" Style="{StaticResource CampoMultilinhaStyle}"/>
+                        </StackPanel>
+
+                        <!-- E-mail -->
+                        <StackPanel Margin="0,0,0,14">
+                            <TextBlock Text="E-mail" Style="{StaticResource LabelStyle}"/>
+                            <TextBox x:Name="TxtEmail" Style="{StaticResource CampoStyle}"/>
+                        </StackPanel>
+
+                        <!-- Observações -->
+                        <StackPanel>
+                            <TextBlock Text="Observações" Style="{StaticResource LabelStyle}"/>
+                            <TextBox x:Name="TxtObservacoes" Style="{StaticResource CampoMultilinhaStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ===================== RODAPÉ ===================== -->
+        <Border Grid.Row="2" Background="White" BorderBrush="#CBD3DF" BorderThickness="0,1,0,0" Padding="32,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock FontSize="12" Foreground="#64748B">
+                        <Run Text="*" Foreground="#E11D2E" FontWeight="Bold"/><Run Text=" campo obrigatório"/>
+                    </TextBlock>
+                    <TextBlock Text="F2 salva  •  Esc cancela" FontSize="11.5" Foreground="#64748B" Margin="0,2,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Style="{StaticResource CancelarButtonStyle}" Content="Cancelar"
+                            Click="BtnCancelar_Click" Margin="0,0,12,0"/>
+                    <Button Style="{StaticResource SalvarButtonStyle}" Content="Salvar  -  F2"
+                            Click="BtnSalvar_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+    </Grid>
+
+</UserControl>

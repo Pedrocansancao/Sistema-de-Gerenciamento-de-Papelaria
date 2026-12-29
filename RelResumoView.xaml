@@ -1,0 +1,145 @@
+<UserControl x:Class="Papelaria.RelResumoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Papelaria"
+             UseLayoutRounding="True"
+             SnapsToDevicePixels="True"
+             TextOptions.TextFormattingMode="Display"
+             TextOptions.TextRenderingMode="ClearType">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="EstiloRelatorios.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Cartão de indicador (clicável: escolhe o que o gráfico mostra) -->
+            <Style x:Key="CartaoIndicadorStyle" TargetType="Border">
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="BorderBrush" Value="#CBD2DB"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="CornerRadius" Value="12"/>
+                <Setter Property="Padding" Value="24,18"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Margin" Value="0,0,16,0"/>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+
+        <StackPanel Margin="0,0,16,24">
+
+            <!-- Título -->
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                <TextBlock Text="📊" FontSize="26" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                <TextBlock Text="Resumo" FontSize="32" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <!-- Filtro de período -->
+            <local:FiltroPeriodoRel x:Name="Filtro" Margin="0,0,0,22"/>
+
+            <!-- Indicadores -->
+            <Grid Margin="0,0,0,22">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border x:Name="CardFaturamento" Grid.Column="0" Tag="0" Style="{StaticResource CartaoIndicadorStyle}" MouseLeftButtonUp="Card_Click">
+                    <StackPanel>
+                        <TextBlock Text="Faturamento" FontSize="16" Foreground="#475569"/>
+                        <TextBlock x:Name="TxtFaturamento" Text="R$ 0,00" FontSize="30" FontWeight="Bold" Foreground="#0F172A" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="CardVendas" Grid.Column="1" Tag="1" Style="{StaticResource CartaoIndicadorStyle}" MouseLeftButtonUp="Card_Click">
+                    <StackPanel>
+                        <TextBlock Text="Quant. de Vendas" FontSize="16" Foreground="#475569"/>
+                        <TextBlock x:Name="TxtQtdVendas" Text="0" FontSize="30" FontWeight="Bold" Foreground="#0F172A" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="CardTicket" Grid.Column="2" Tag="2" Style="{StaticResource CartaoIndicadorStyle}" MouseLeftButtonUp="Card_Click">
+                    <StackPanel>
+                        <TextBlock Text="Ticket Médio" FontSize="16" Foreground="#475569"/>
+                        <TextBlock x:Name="TxtTicketMedio" Text="R$ 0,00" FontSize="30" FontWeight="Bold" Foreground="#0F172A" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border x:Name="CardLucro" Grid.Column="3" Tag="3" Style="{StaticResource CartaoIndicadorStyle}" Margin="0" MouseLeftButtonUp="Card_Click">
+                    <StackPanel>
+                        <TextBlock Text="Lucro Bruto" FontSize="16" Foreground="#475569"/>
+                        <TextBlock x:Name="TxtLucroBruto" Text="R$ 0,00" FontSize="30" FontWeight="Bold" Foreground="#0F172A" Margin="0,6,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Gráfico -->
+            <Border Background="White" BorderBrush="#CBD2DB" BorderThickness="1" CornerRadius="12" Padding="22,18,22,12" Margin="0,0,0,22">
+                <StackPanel>
+                    <TextBlock x:Name="TxtTituloGrafico" Text="Faturamento por hora" FontSize="19" FontWeight="SemiBold" Foreground="#0F172A" Margin="0,0,0,10"/>
+                    <Canvas x:Name="CanvasGrafico" Height="320" ClipToBounds="True" SizeChanged="CanvasGrafico_SizeChanged"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Tabela -->
+            <Border BorderBrush="#CBD2DB" BorderThickness="1" Background="White" CornerRadius="12">
+                <Grid>
+                    <DataGrid x:Name="GridResumo"
+                              AutoGenerateColumns="False"
+                              CanUserAddRows="False"
+                              CanUserResizeColumns="False"
+                              CanUserReorderColumns="False"
+                              CanUserSortColumns="False"
+                              IsReadOnly="True"
+                              HeadersVisibility="Column"
+                              GridLinesVisibility="None"
+                              BorderThickness="0"
+                              Background="White"
+                              FontSize="16"
+                              RowHeight="52"
+                              MaxHeight="420"
+                              MinHeight="150"
+                              AlternationCount="2"
+                              SelectionMode="Single"
+                              ColumnHeaderStyle="{StaticResource CabecalhoRelStyle}"
+                              CellStyle="{StaticResource CelulaRelStyle}"
+                              RowStyle="{StaticResource LinhaRelStyle}">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn x:Name="ColRotulo" Header="Hora" Binding="{Binding Rotulo}" Width="1.2*" ElementStyle="{StaticResource TxtCelulaRel}"/>
+                            <DataGridTextColumn Header="Vendas" Binding="{Binding VendasTxt}" Width="*"
+                                                HeaderStyle="{StaticResource CabecalhoRelDireitaStyle}" ElementStyle="{StaticResource TxtNumeroRel}"/>
+                            <DataGridTextColumn Header="Ticket Médio" Binding="{Binding TicketTxt}" Width="*"
+                                                HeaderStyle="{StaticResource CabecalhoRelDireitaStyle}" ElementStyle="{StaticResource TxtNumeroRel}"/>
+                            <DataGridTextColumn Header="Lucro Bruto" Binding="{Binding LucroTxt}" Width="*"
+                                                HeaderStyle="{StaticResource CabecalhoRelDireitaStyle}" ElementStyle="{StaticResource TxtNumeroRel}"/>
+                            <DataGridTextColumn Header="Faturamento" Binding="{Binding FaturamentoTxt}" Width="*"
+                                                HeaderStyle="{StaticResource CabecalhoRelDireitaStyle}" ElementStyle="{StaticResource TxtNegritoRel}"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <TextBlock Text="Nenhuma venda no período selecionado."
+                               HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,80,0,0"
+                               FontSize="17" Foreground="#94A3B8" IsHitTestVisible="False">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Items.Count, ElementName=GridResumo}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Grid>
+            </Border>
+
+        </StackPanel>
+
+    </ScrollViewer>
+
+</UserControl>

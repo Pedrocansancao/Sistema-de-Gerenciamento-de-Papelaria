@@ -1,0 +1,302 @@
+<UserControl x:Class="Papelaria.FornecedoresView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <UserControl.Resources>
+      <ResourceDictionary>
+        <ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary Source="EstiloFiltros.xaml"/>
+        </ResourceDictionary.MergedDictionaries>
+
+        <Style x:Key="BotaoAdicionarStyle" TargetType="Button">
+            <Setter Property="Width" Value="44"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="Background" Value="#1296F3"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="22"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="22">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#0D7FD1"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotaoEditarStyle" TargetType="Button">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Background" Value="#F0F0F0"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#E0E0E0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotaoExcluirStyle" TargetType="Button">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Background" Value="#FDEDEE"/>
+            <Setter Property="Foreground" Value="#E11D2E"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="12,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="4">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#FBDCDE"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotaoFiltroStyle" TargetType="ToggleButton">
+            <Setter Property="Height" Value="42"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#333333"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="BorderBrush" Value="#D0D0D0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F5F5F5"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Background" Value="#E8F3FD"/>
+                                <Setter Property="BorderBrush" Value="#1296F3"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="DataGridFornecedoresStyle" TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#F7F8FA"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#A0A0A0"/>
+            <Setter Property="VerticalGridLinesBrush" Value="#A0A0A0"/>
+            <Setter Property="RowHeaderWidth" Value="0"/>
+            <Setter Property="ColumnHeaderHeight" Value="44"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+
+        <Style x:Key="ColumnHeaderFornecedoresStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#F5F6F8"/>
+            <Setter Property="Foreground" Value="#444444"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="BorderBrush" Value="#A0A0A0"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1.4"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="RowFornecedoresStyle" TargetType="DataGridRow">
+            <Setter Property="Background" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F0F7FF"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="CelulaCentralizadaFornecedoresStyle" TargetType="DataGridCell">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+            <Setter Property="BorderBrush" Value="#E3E3E3"/>
+            <Setter Property="Padding" Value="8,0"/>
+        </Style>
+
+        <Style x:Key="TextoCentralizadoFornecedoresStyle" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+
+      </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Cabeçalho -->
+        <TextBlock x:Name="TxtTitulo"
+                   Grid.Row="0"
+                   Text="Fornecedores (0)"
+                   FontSize="34"
+                   FontWeight="Bold"
+                   Margin="0,0,0,16"/>
+
+        <!-- Busca + Filtro + Adicionar -->
+        <Grid Grid.Row="1" Margin="0,0,0,18">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="44"/>
+                <ColumnDefinition Width="420"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="10"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0"
+                       Text="🔍"
+                       FontSize="16"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+
+            <TextBox x:Name="TxtBusca"
+                     Grid.Column="1"
+                     Height="42"
+                     Padding="14,0"
+                     VerticalContentAlignment="Center"
+                     FontSize="14"
+                     BorderBrush="#D0D0D0"
+                     TextChanged="TxtBusca_TextChanged"/>
+
+            <!-- Filtro -->
+            <ToggleButton x:Name="BtnFiltro"
+                          Grid.Column="3"
+                          Style="{StaticResource BotaoFiltroProStyle}"
+                          Content="⚙  Filtro"/>
+
+            <Popup x:Name="PopupFiltro"
+                   Grid.Column="3"
+                   PlacementTarget="{Binding ElementName=BtnFiltro}"
+                   Placement="Bottom"
+                   IsOpen="{Binding IsChecked, ElementName=BtnFiltro, Mode=TwoWay}"
+                   AllowsTransparency="True"
+                   StaysOpen="False">
+
+                                <Border Style="{StaticResource CartaoFiltroStyle}">
+                    <StackPanel>
+                        <TextBlock Text="MOSTRAR" Style="{StaticResource TituloFiltroStyle}"/>
+                        <RadioButton x:Name="RbFiltroTodos" Style="{StaticResource OpcaoFiltroStyle}" Content="Todos" GroupName="FiltroFornecedor" IsChecked="True" Checked="Filtro_Changed"/>
+                        <RadioButton x:Name="RbFiltroComCnpj" Style="{StaticResource OpcaoFiltroStyle}" Content="Com CNPJ preenchido" GroupName="FiltroFornecedor" Checked="Filtro_Changed"/>
+                        <RadioButton x:Name="RbFiltroIsentoIe" Style="{StaticResource OpcaoFiltroStyle}" Content="Isento de IE" GroupName="FiltroFornecedor" Checked="Filtro_Changed"/>
+                    </StackPanel>
+                </Border>
+
+            </Popup>
+
+            <!-- Adicionar -->
+            <Button Grid.Column="5"
+                    Style="{StaticResource BotaoAdicionarStyle}"
+                    Content="+"
+                    Click="BtnAdicionar_Click"/>
+
+        </Grid>
+
+        <!-- Lista de fornecedores -->
+        <ScrollViewer Grid.Row="2"
+                      HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Disabled">
+
+            <DataGrid x:Name="GridFornecedores"
+                      Width="1450"
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      IsReadOnly="True"
+                      HeadersVisibility="Column"
+                      GridLinesVisibility="All"
+                      BorderThickness="1.4"
+                      BorderBrush="#A0A0A0"
+                      RowHeight="56"
+                      Style="{StaticResource DataGridFornecedoresStyle}"
+                      ColumnHeaderStyle="{StaticResource ColumnHeaderFornecedoresStyle}"
+                      RowStyle="{StaticResource RowFornecedoresStyle}"
+                      CellStyle="{StaticResource CelulaCentralizadaFornecedoresStyle}"
+                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                      ScrollViewer.VerticalScrollBarVisibility="Auto">
+
+                <DataGrid.Columns>
+
+                    <!-- Ação: Editar + Excluir -->
+                    <DataGridTemplateColumn Header="Ação" Width="170">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <Button Content="Editar"
+                                            Style="{StaticResource BotaoEditarStyle}"
+                                            Click="BtnEditarLinha_Click"
+                                            Tag="{Binding}"
+                                            Margin="0,0,6,0"/>
+                                    <Button Content="Excluir"
+                                            Style="{StaticResource BotaoExcluirStyle}"
+                                            Click="BtnExcluirLinha_Click"
+                                            Tag="{Binding}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                    <DataGridTextColumn Header="Nome" Binding="{Binding Nome}" Width="240" ElementStyle="{StaticResource TextoCentralizadoFornecedoresStyle}"/>
+                    <DataGridTextColumn Header="Telefone" Binding="{Binding Telefone}" Width="150" ElementStyle="{StaticResource TextoCentralizadoFornecedoresStyle}"/>
+                    <DataGridTextColumn Header="CNPJ" Binding="{Binding Cnpj}" Width="170" ElementStyle="{StaticResource TextoCentralizadoFornecedoresStyle}"/>
+                    <DataGridTextColumn Header="I.E." Binding="{Binding Ie}" Width="120" ElementStyle="{StaticResource TextoCentralizadoFornecedoresStyle}"/>
+                    <DataGridTextColumn Header="E-mail" Binding="{Binding Email}" Width="200" ElementStyle="{StaticResource TextoCentralizadoFornecedoresStyle}"/>
+                    <DataGridTextColumn Header="Endereço" Binding="{Binding Endereco}" Width="280" ElementStyle="{StaticResource TextoCentralizadoFornecedoresStyle}"/>
+                    <DataGridTextColumn Header="Observações" Binding="{Binding Observacoes}" Width="200" ElementStyle="{StaticResource TextoCentralizadoFornecedoresStyle}"/>
+
+                </DataGrid.Columns>
+
+            </DataGrid>
+
+        </ScrollViewer>
+
+    </Grid>
+
+</UserControl>

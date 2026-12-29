@@ -1,0 +1,41 @@
+<UserControl x:Class="Papelaria.FiltroPeriodoRel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             HorizontalAlignment="Left">
+
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="EstiloRelatorios.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <StackPanel Orientation="Horizontal">
+
+        <Button x:Name="BtnPeriodo" Style="{StaticResource BotaoPeriodoRelStyle}" Click="BtnPeriodo_Click">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="📅" Margin="0,0,10,0"/>
+                <TextBlock x:Name="TxtPeriodo" Text="Hoje"/>
+                <TextBlock Text="▾" Margin="10,0,0,0"/>
+            </StackPanel>
+        </Button>
+
+        <Popup x:Name="PopupPeriodo"
+               PlacementTarget="{Binding ElementName=BtnPeriodo}"
+               Placement="Bottom"
+               VerticalOffset="6"
+               StaysOpen="False"
+               AllowsTransparency="True">
+            <Border Background="White" BorderBrush="#CBD2DB" BorderThickness="1"
+                    CornerRadius="10" MinWidth="250" Margin="0,0,14,14">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="16" ShadowDepth="2" Opacity="0.22"/>
+                </Border.Effect>
+                <StackPanel x:Name="MenuPeriodo" Margin="0,6"/>
+            </Border>
+        </Popup>
+
+    </StackPanel>
+
+</UserControl>

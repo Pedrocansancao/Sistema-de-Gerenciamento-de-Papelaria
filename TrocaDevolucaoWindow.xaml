@@ -1,0 +1,397 @@
+<Window x:Class="Papelaria.TrocaDevolucaoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Troca ou Devolução"
+        Height="800"
+        Width="1020"
+        MaxWidth="{x:Static SystemParameters.MaximizedPrimaryScreenWidth}"
+        MaxHeight="{x:Static SystemParameters.MaximizedPrimaryScreenHeight}"
+        MinWidth="860"
+        MinHeight="620"
+        WindowStartupLocation="CenterScreen"
+        Background="#EDF0F5"
+        KeyDown="Window_KeyDown">
+
+    <Window.Resources>
+        <ResourceDictionary>
+
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="EstiloFormulario.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Cores de seleção da tabela (azul bem suave) -->
+            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#E8F3FE"/>
+            <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#E8F3FE"/>
+            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#0F172A"/>
+            <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="#0F172A"/>
+
+            <!-- Botão "Confirmar": igual ao Salvar, mas com visual de desativado -->
+            <Style x:Key="ConfirmarButtonStyle" TargetType="Button" BasedOn="{StaticResource SalvarButtonStyle}">
+                <Setter Property="MinWidth" Value="230"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Fundo" Background="{TemplateBinding Background}" CornerRadius="8">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#0D7FD1"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter Property="Background" Value="#0B6DB5"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter TargetName="Fundo" Property="Background" Value="#B6D9F7"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Botão pequeno (Selecionar / Devolver tudo) -->
+            <Style x:Key="BotaoPequenoStyle" TargetType="Button" BasedOn="{StaticResource CancelarButtonStyle}">
+                <Setter Property="Height" Value="32"/>
+                <Setter Property="MinWidth" Value="0"/>
+                <Setter Property="Padding" Value="14,0"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="Foreground" Value="#0B5FA5"/>
+                <Setter Property="BorderBrush" Value="#1296F3"/>
+            </Style>
+
+            <!-- Campo de quantidade da tabela: bem visível, pra ficar claro que dá pra digitar -->
+            <Style x:Key="CampoQtdStyle" TargetType="TextBox" BasedOn="{StaticResource CampoStyle}">
+                <Setter Property="Height" Value="34"/>
+                <Setter Property="Width" Value="90"/>
+                <Setter Property="Padding" Value="6,0"/>
+                <Setter Property="TextAlignment" Value="Center"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="FontSize" Value="15"/>
+                <Setter Property="BorderBrush" Value="#1296F3"/>
+                <Setter Property="BorderThickness" Value="1.5"/>
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="Cursor" Value="IBeam"/>
+            </Style>
+
+            <!-- Textos das tabelas -->
+            <Style x:Key="TextoCelulaStyle" TargetType="TextBlock">
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Margin" Value="4,0"/>
+                <Setter Property="FontSize" Value="14"/>
+            </Style>
+
+            <Style x:Key="TextoCentroStyle" TargetType="TextBlock" BasedOn="{StaticResource TextoCelulaStyle}">
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="TextAlignment" Value="Center"/>
+            </Style>
+
+            <Style x:Key="CabecalhoTabelaStyle" TargetType="DataGridColumnHeader">
+                <Setter Property="Background" Value="#F5F6F8"/>
+                <Setter Property="Foreground" Value="#334155"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="Padding" Value="12,0"/>
+                <Setter Property="Height" Value="40"/>
+                <Setter Property="BorderBrush" Value="#CBD3DF"/>
+                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            </Style>
+
+            <Style x:Key="LinhaTabelaStyle" TargetType="DataGridRow">
+                <Setter Property="Background" Value="White"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="#F5F9FF"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="CelulaTabelaStyle" TargetType="DataGridCell">
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="DataGridCell">
+                            <Border Background="{TemplateBinding Background}" Padding="8,0">
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===================== FAIXA DO TOPO ===================== -->
+        <Border Grid.Row="0" Padding="32,20">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#1B2A47" Offset="0"/>
+                    <GradientStop Color="#24407A" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <StackPanel Orientation="Horizontal">
+                <Border Width="46" Height="46" CornerRadius="12" Background="#26FFFFFF">
+                    <TextBlock Text="&#xE895;" FontFamily="Segoe MDL2 Assets" FontSize="21"
+                               Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+
+                <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="Troca ou Devolução" FontSize="21" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock Text="1) Escolha a venda   •   2) Digite quantas unidades estão voltando   •   3) Confirme"
+                               FontSize="12.5" Foreground="#B6C2DA" Margin="0,2,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- ===================== CORPO ===================== -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      Focusable="False" FocusVisualStyle="{x:Null}">
+            <StackPanel Margin="32,24,26,10">
+
+                <!-- ============ 1) ESCOLHER A VENDA ============ -->
+                <Border Style="{StaticResource CardStyle}">
+                    <StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Border Style="{StaticResource AcentoSecaoStyle}"/>
+                            <TextBlock Text="1  •  ESCOLHA A VENDA" Style="{StaticResource SecaoTituloStyle}"/>
+                        </StackPanel>
+                        <Border Style="{StaticResource DivisorStyle}"/>
+
+                        <!-- Busca -->
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="12"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBox x:Name="TxtNumeroVenda"
+                                     Grid.Column="0"
+                                     Style="{StaticResource CampoStyle}"
+                                     Text="Número da venda ou código do produto"
+                                     Foreground="Gray"
+                                     GotFocus="TxtNumeroVenda_GotFocus"
+                                     LostFocus="TxtNumeroVenda_LostFocus"
+                                     KeyDown="TxtNumeroVenda_KeyDown"/>
+
+                            <Button Grid.Column="2"
+                                    Style="{StaticResource SalvarButtonStyle}"
+                                    Height="38" MinWidth="120"
+                                    Content="Buscar"
+                                    Click="BtnBuscar_Click"/>
+                        </Grid>
+
+                        <!-- Aviso de venda encontrada -->
+                        <TextBlock x:Name="TxtVendaEncontrada"
+                                   FontSize="14"
+                                   FontWeight="SemiBold"
+                                   Foreground="#0B5FA5"
+                                   Margin="0,12,0,0"
+                                   Visibility="Collapsed"/>
+
+                        <!-- Vendas de hoje: aparece assim que a tela abre, pra escolher sem -->
+                        <!-- precisar saber o número da venda de cabeça. -->
+                        <StackPanel x:Name="PainelVendasHoje" Margin="0,16,0,0">
+
+                            <TextBlock Text="Ou escolha uma das vendas de hoje:" Style="{StaticResource LabelStyle}"/>
+
+                            <Border BorderBrush="#CBD3DF" BorderThickness="1" CornerRadius="8" Background="White">
+                                <DataGrid x:Name="GridVendasHoje"
+                                          AutoGenerateColumns="False"
+                                          CanUserAddRows="False"
+                                          CanUserResizeColumns="False"
+                                          CanUserSortColumns="False"
+                                          IsReadOnly="True"
+                                          HeadersVisibility="Column"
+                                          GridLinesVisibility="Horizontal"
+                                          HorizontalGridLinesBrush="#EEF1F5"
+                                          Background="White"
+                                          BorderThickness="0"
+                                          RowHeaderWidth="0"
+                                          RowHeight="46"
+                                          MaxHeight="230"
+                                          ColumnHeaderStyle="{StaticResource CabecalhoTabelaStyle}"
+                                          RowStyle="{StaticResource LinhaTabelaStyle}"
+                                          CellStyle="{StaticResource CelulaTabelaStyle}"
+                                          HorizontalScrollBarVisibility="Disabled">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Nº VENDA" Binding="{Binding Numero}" Width="100" ElementStyle="{StaticResource TextoCelulaStyle}"/>
+                                        <DataGridTextColumn Header="HORA" Binding="{Binding HoraExibicao}" Width="100" ElementStyle="{StaticResource TextoCelulaStyle}"/>
+                                        <DataGridTextColumn Header="CLIENTE" Binding="{Binding Cliente}" Width="*" ElementStyle="{StaticResource TextoCelulaStyle}"/>
+                                        <DataGridTextColumn Header="ITENS" Binding="{Binding ItensResumo}" Width="220" ElementStyle="{StaticResource TextoCelulaStyle}"/>
+                                        <DataGridTextColumn Header="TOTAL" Binding="{Binding TotalExibicao}" Width="120" ElementStyle="{StaticResource TextoCelulaStyle}"/>
+                                        <DataGridTemplateColumn Header="" Width="130">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Button Content="Selecionar"
+                                                            Style="{StaticResource BotaoPequenoStyle}"
+                                                            Tag="{Binding}"
+                                                            Click="BtnSelecionarVendaHoje_Click"/>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Border>
+
+                            <TextBlock x:Name="TxtSemVendasHoje"
+                                       Text="Nenhuma venda encontrada hoje."
+                                       Foreground="#64748B"
+                                       FontSize="13"
+                                       Margin="0,10,0,0"
+                                       Visibility="Collapsed"/>
+
+                        </StackPanel>
+
+                    </StackPanel>
+                </Border>
+
+                <!-- ============ 2) QUANTIDADES A DEVOLVER ============ -->
+                <Border x:Name="PainelItens" Style="{StaticResource CardStyle}" Visibility="Collapsed">
+                    <StackPanel>
+
+                        <Grid Margin="0,0,0,10">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                                <Border Style="{StaticResource AcentoSecaoStyle}"/>
+                                <TextBlock Text="2  •  QUANTAS UNIDADES ESTÃO VOLTANDO?" Style="{StaticResource SecaoTituloStyle}"/>
+                            </StackPanel>
+
+                            <Button x:Name="BtnDevolverTudo" Content="Devolver tudo"
+                                    Style="{StaticResource BotaoPequenoStyle}"
+                                    HorizontalAlignment="Right"
+                                    ToolTip="Preenche a quantidade de todos os itens com o total que foi vendido"
+                                    Click="BtnDevolverTudo_Click"/>
+                        </Grid>
+                        <Border Style="{StaticResource DivisorStyle}"/>
+
+                        <Border Background="#EAF4FE" BorderBrush="#BFDDF8" BorderThickness="1" CornerRadius="8"
+                                Padding="14,10" Margin="0,0,0,14">
+                            <TextBlock FontSize="13.5" Foreground="#0B5FA5" TextWrapping="Wrap">
+                                <Run Text="Clique na caixa azul da coluna " />
+                                <Run Text="Qtd. a Devolver" FontWeight="Bold"/>
+                                <Run Text=" e digite quantas unidades de cada produto estão voltando (ou use o botão &quot;Devolver tudo&quot;)."/>
+                            </TextBlock>
+                        </Border>
+
+                        <TextBlock x:Name="TxtAvisoDesconto"
+                                   FontSize="13" FontWeight="SemiBold" Foreground="#B45309"
+                                   TextWrapping="Wrap" Margin="0,0,0,12"
+                                   Visibility="Collapsed"/>
+
+                        <Border BorderBrush="#CBD3DF" BorderThickness="1" CornerRadius="8" Background="White">
+                            <DataGrid x:Name="GridItens"
+                                      AutoGenerateColumns="False"
+                                      CanUserAddRows="False"
+                                      CanUserResizeColumns="False"
+                                      CanUserSortColumns="False"
+                                      HeadersVisibility="Column"
+                                      GridLinesVisibility="Horizontal"
+                                      HorizontalGridLinesBrush="#EEF1F5"
+                                      Background="White"
+                                      BorderThickness="0"
+                                      RowHeaderWidth="0"
+                                      RowHeight="52"
+                                      MaxHeight="320"
+                                      ColumnHeaderStyle="{StaticResource CabecalhoTabelaStyle}"
+                                      RowStyle="{StaticResource LinhaTabelaStyle}"
+                                      CellStyle="{StaticResource CelulaTabelaStyle}"
+                                      HorizontalScrollBarVisibility="Disabled"
+                                      CellEditEnding="GridItens_CellEditEnding">
+
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="CÓDIGO" Binding="{Binding Codigo}" Width="150" IsReadOnly="True" ElementStyle="{StaticResource TextoCelulaStyle}"/>
+                                    <DataGridTextColumn Header="PRODUTO" Binding="{Binding Nome}" Width="*" IsReadOnly="True" ElementStyle="{StaticResource TextoCelulaStyle}"/>
+                                    <DataGridTextColumn Header="QTD. VENDIDA" Binding="{Binding QuantidadeVendida}" Width="120" IsReadOnly="True" ElementStyle="{StaticResource TextoCentroStyle}"/>
+                                    <DataGridTextColumn Header="VL. UNITÁRIO" Binding="{Binding ValorUnitario, StringFormat=C2, ConverterCulture=pt-BR}" Width="130" IsReadOnly="True" ElementStyle="{StaticResource TextoCentroStyle}"/>
+
+                                    <DataGridTemplateColumn Header="QTD. A DEVOLVER" Width="150">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBox Text="{Binding QuantidadeDevolver, UpdateSourceTrigger=PropertyChanged}"
+                                                         Style="{StaticResource CampoQtdStyle}"
+                                                         ToolTip="Digite quantas unidades estão voltando"
+                                                         PreviewTextInput="TxtQuantidadeDevolver_PreviewTextInput"
+                                                         DataObject.Pasting="TxtQuantidadeDevolver_Pasting"
+                                                         PreviewMouseLeftButtonDown="TxtQuantidadeDevolver_PreviewMouseLeftButtonDown"
+                                                         GotKeyboardFocus="TxtQuantidadeDevolver_GotKeyboardFocus"
+                                                         LostFocus="TxtQuantidadeDevolver_LostFocus"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <DataGridTextColumn Header="VALOR A DEVOLVER" Binding="{Binding ValorDevolver, StringFormat=C2, ConverterCulture=pt-BR}" Width="150" IsReadOnly="True" ElementStyle="{StaticResource TextoCentroStyle}"/>
+                                </DataGrid.Columns>
+
+                            </DataGrid>
+                        </Border>
+
+                    </StackPanel>
+                </Border>
+
+                <!-- ============ 3) MOTIVO ============ -->
+                <Border x:Name="PainelMotivo" Style="{StaticResource CardStyle}" Visibility="Collapsed">
+                    <StackPanel>
+
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Border Style="{StaticResource AcentoSecaoStyle}"/>
+                            <TextBlock Text="3  •  MOTIVO (OPCIONAL)" Style="{StaticResource SecaoTituloStyle}"/>
+                        </StackPanel>
+                        <Border Style="{StaticResource DivisorStyle}"/>
+
+                        <TextBlock Text="Por que o cliente está devolvendo?" Style="{StaticResource LabelStyle}"/>
+                        <TextBox x:Name="TxtMotivo" Style="{StaticResource CampoStyle}"/>
+
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- ===================== RODAPÉ ===================== -->
+        <Border Grid.Row="2" Background="White" BorderBrush="#CBD3DF" BorderThickness="0,1,0,0" Padding="32,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <TextBlock FontSize="20" FontWeight="Bold" Foreground="#1296F3">
+                        <Run Text="Total a devolver = "/>
+                        <Run x:Name="TxtTotalDevolver" Text="R$ 0,00"/>
+                    </TextBlock>
+                    <TextBlock x:Name="TxtAjuda" FontSize="12.5" Foreground="#B45309" FontWeight="SemiBold"
+                               Margin="0,3,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Style="{StaticResource CancelarButtonStyle}"
+                            Content="Cancelar"
+                            Margin="0,0,12,0"
+                            Click="BtnCancelar_Click"/>
+                    <Button x:Name="BtnConfirmar"
+                            Style="{StaticResource ConfirmarButtonStyle}"
+                            Content="Confirmar Troca/Devolução"
+                            IsEnabled="False"
+                            Click="BtnConfirmar_Click"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+    </Grid>
+
+</Window>

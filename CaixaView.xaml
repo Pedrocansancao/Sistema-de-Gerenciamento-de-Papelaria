@@ -1,0 +1,375 @@
+<UserControl x:Class="Papelaria.CaixaView"
+             Language="pt-BR"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:Papelaria">
+
+    <UserControl.Resources>
+
+        <Style x:Key="AbaStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#666666"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotaoAcaoStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F0F0F0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="BotaoFiltroStyle" TargetType="Button">
+            <Setter Property="Width" Value="34"/>
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#D0D0D0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="17">
+                            <TextBlock Text="▽" FontSize="14" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#F5F5F5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ExibirLinkStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#666666"/>
+            <Setter Property="Padding" Value="0,0,16,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter Margin="{TemplateBinding Padding}"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Estilos das tabelas (Transações e Caixas Anteriores) -->
+
+        <Style x:Key="DataGridCaixaStyle" TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#F7F8FA"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#E3E3E3"/>
+            <Setter Property="VerticalGridLinesBrush" Value="#E3E3E3"/>
+            <Setter Property="RowHeaderWidth" Value="0"/>
+            <Setter Property="ColumnHeaderHeight" Value="40"/>
+        </Style>
+
+        <Style x:Key="CabecalhoCaixaStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#F5F6F8"/>
+            <Setter Property="Foreground" Value="#555555"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="BorderBrush" Value="#E0E0E0"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+        </Style>
+
+        <Style x:Key="RowCaixaStyle" TargetType="DataGridRow">
+            <Setter Property="Background" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F0F7FF"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#E8F3FD"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="DataGridCaixasAnterioresStyle" TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="RowBackground" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#F7F8FA"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#A0A0A0"/>
+            <Setter Property="VerticalGridLinesBrush" Value="#A0A0A0"/>
+            <Setter Property="RowHeaderWidth" Value="0"/>
+            <Setter Property="ColumnHeaderHeight" Value="44"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+
+        <Style x:Key="ColumnHeaderCaixasAnterioresStyle" TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#F5F6F8"/>
+            <Setter Property="Foreground" Value="#444444"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="BorderBrush" Value="#A0A0A0"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1.4"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+
+        <Style x:Key="RowCaixasAnterioresStyle" TargetType="DataGridRow">
+            <Setter Property="Background" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F0F7FF"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#E8F3FD"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="CelulaCentralizadaCaixasAnterioresStyle" TargetType="DataGridCell">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+            <Setter Property="BorderBrush" Value="#E3E3E3"/>
+            <Setter Property="Padding" Value="8,0"/>
+        </Style>
+
+        <Style x:Key="TextoCentralizadoCaixasAnterioresStyle" TargetType="TextBlock">
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+
+    </UserControl.Resources>
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Título -->
+        <TextBlock Text="Caixa"
+                   Grid.Row="0"
+                   FontSize="34"
+                   FontWeight="Bold"
+                   Margin="0,0,0,16"/>
+
+        <!-- Botões de ação (trocam de acordo com a aba selecionada) -->
+        <Grid Grid.Row="1" Margin="0,0,0,20">
+
+            <StackPanel x:Name="BarraAcoesCaixaAtual" Orientation="Horizontal">
+                <Button Style="{StaticResource BotaoAcaoStyle}" Content="🔒  Fechar Caixa" Click="BtnFecharCaixa_Click"/>
+                <Button Style="{StaticResource BotaoAcaoStyle}" Content="🧮  Ver Total" Click="BtnVerTotal_Click"/>
+                <Button Style="{StaticResource BotaoAcaoStyle}" Content="➕  Adicionar Dinheiro" Click="BtnAdicionarDinheiro_Click"/>
+                <Button Style="{StaticResource BotaoAcaoStyle}" Content="➖  Retirar Valores" Click="BtnRetirarValores_Click"/>
+                <Button Style="{StaticResource BotaoAcaoStyle}" Content="🧾  Fechar Boleto" Foreground="#E11D2E" Click="BtnFecharBoleto_Click"/>
+            </StackPanel>
+
+            <StackPanel x:Name="BarraAcoesCaixaFechado" Orientation="Horizontal" Visibility="Collapsed">
+                <Button Style="{StaticResource BotaoAcaoStyle}" Content="🔓  Abrir Caixa" Foreground="#1296F3" FontWeight="Bold" Click="BtnAbrirCaixa_Click"/>
+                <TextBlock Text="Não há nenhum caixa aberto agora. Abra o caixa pra poder vender, adicionar ou retirar valores."
+                           Foreground="Gray" FontSize="13.5" VerticalAlignment="Center" Margin="12,0,0,0"/>
+            </StackPanel>
+
+            <StackPanel x:Name="BarraAcoesCaixasAnteriores" Orientation="Horizontal" Visibility="Collapsed">
+                <Button Style="{StaticResource BotaoAcaoStyle}" Content="🔍  Ver Detalhes" Click="BtnVerDetalhesCaixaAnterior_Click"/>
+                <Button Style="{StaticResource BotaoAcaoStyle}" Content="✏️  Corrigir" Click="BtnCorrigirCaixaAnterior_Click"/>
+                <Button Style="{StaticResource BotaoAcaoStyle}" Content="🔓  Reabrir Caixa" Click="BtnReabrirCaixaAnterior_Click"/>
+            </StackPanel>
+
+        </Grid>
+
+        <!-- Abas -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,16">
+
+            <StackPanel Margin="0,0,30,0">
+                <Button x:Name="TabCaixaAtual" Content="Caixa Atual" Foreground="Black" Style="{StaticResource AbaStyle}" Click="Aba_Click"/>
+                <Border x:Name="IndicadorCaixaAtual" Height="2" Background="#1296F3" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <StackPanel Margin="0,0,30,0">
+                <Button x:Name="TabCaixasAnteriores" Content="Caixas Anteriores" Style="{StaticResource AbaStyle}" Click="Aba_Click"/>
+                <Border x:Name="IndicadorCaixasAnteriores" Height="2" Background="Transparent" Margin="0,4,0,0"/>
+            </StackPanel>
+
+            <StackPanel x:Name="AbaConferirMeioPagamento">
+                <Button x:Name="TabConferirMeioPagamento" Content="Conferir Meio de Pagamento" Style="{StaticResource AbaStyle}" Click="Aba_Click"/>
+                <Border x:Name="IndicadorConferirMeioPagamento" Height="2" Background="Transparent" Margin="0,4,0,0"/>
+            </StackPanel>
+
+        </StackPanel>
+
+        <!-- Painel: Caixa Atual -->
+        <Grid x:Name="PainelCaixaAtual" Grid.Row="4">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Exibir + Filtro -->
+            <Grid Grid.Row="0" Margin="0,0,0,10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <TextBlock Text="Exibir: " FontSize="13" Foreground="#666666" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <Button Style="{StaticResource ExibirLinkStyle}" Content="Extrato" Foreground="#666666"/>
+                    <Button Style="{StaticResource ExibirLinkStyle}" Content="Transações" Foreground="#1296F3" FontWeight="Bold"/>
+                </StackPanel>
+
+                <Button Grid.Column="1" Style="{StaticResource BotaoFiltroStyle}"/>
+
+            </Grid>
+
+            <!-- Total do caixa -->
+            <TextBlock Grid.Row="1"
+                       Margin="0,0,0,10"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Foreground="#1296F3">
+                <Run Text="Total em Caixa: "/>
+                <Run x:Name="TxtTotalCaixa" Text="R$ 0,00"/>
+            </TextBlock>
+
+            <!-- Tabela -->
+            <ScrollViewer Grid.Row="2"
+                          HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Disabled">
+
+                <DataGrid x:Name="GridTransacoes"
+                          Width="1850"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="All"
+                          BorderThickness="1.4"
+                          BorderBrush="#A0A0A0"
+                          RowHeight="56"
+                          SelectionMode="Single"
+                          SelectionUnit="FullRow"
+                          Style="{StaticResource DataGridCaixasAnterioresStyle}"
+                          ColumnHeaderStyle="{StaticResource ColumnHeaderCaixasAnterioresStyle}"
+                          RowStyle="{StaticResource RowCaixasAnterioresStyle}"
+                          CellStyle="{StaticResource CelulaCentralizadaCaixasAnterioresStyle}"
+                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="No.Tran" Binding="{Binding NumeroTransacao}" Width="100" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Data" Binding="{Binding DataExibicao}" Width="110" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Hora" Binding="{Binding HoraExibicao}" Width="100" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Tipo" Binding="{Binding Tipo}" Width="190" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Descrição" Binding="{Binding Descricao}" Width="260" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Cliente" Binding="{Binding Cliente}" Width="180" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Vl.Produtos" Binding="{Binding ValorProdutos, StringFormat=C2}" Width="130" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Desconto" Binding="{Binding Desconto, StringFormat=C2}" Width="120" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Tx.Entrega/Frete" Binding="{Binding TaxaEntrega, StringFormat=C2}" Width="170" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Total Final" Binding="{Binding TotalFinal, StringFormat=C2}" Width="130" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Valor Pago" Binding="{Binding ValorPago, StringFormat=C2}" Width="130" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Meio de Pagamento" Binding="{Binding MeioPagamento}" Width="190" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+            </ScrollViewer>
+
+        </Grid>
+
+        <!-- Painel: Caixas Anteriores -->
+        <Grid x:Name="PainelCaixasAnteriores" Grid.Row="4" Visibility="Collapsed">
+
+            <!-- Tabela -->
+            <ScrollViewer HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Disabled">
+
+                <DataGrid x:Name="GridCaixasAnteriores"
+                          Width="1700"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          IsReadOnly="True"
+                          HeadersVisibility="Column"
+                          GridLinesVisibility="All"
+                          BorderThickness="1.4"
+                          BorderBrush="#A0A0A0"
+                          RowHeight="56"
+                          SelectionMode="Single"
+                          SelectionUnit="FullRow"
+                          Style="{StaticResource DataGridCaixasAnterioresStyle}"
+                          ColumnHeaderStyle="{StaticResource ColumnHeaderCaixasAnterioresStyle}"
+                          RowStyle="{StaticResource RowCaixasAnterioresStyle}"
+                          CellStyle="{StaticResource CelulaCentralizadaCaixasAnterioresStyle}"
+                          ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Número" Binding="{Binding Numero}" Width="80" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="ID. Extra" Binding="{Binding IdExtra}" Width="90" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Usuário" Binding="{Binding Usuario}" Width="90" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Abertura" Binding="{Binding AberturaExibicao}" Width="150" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Fechamento" Binding="{Binding FechamentoExibicao}" Width="150" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Usuário Fechamento" Binding="{Binding UsuarioFechamento}" Width="150" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Saldo Inicial" Binding="{Binding SaldoInicial, StringFormat=C2}" Width="110" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Total" Binding="{Binding Total, StringFormat=C2}" Width="110" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="$ Adicionado" Binding="{Binding ValorAdicionado, StringFormat=C2}" Width="110" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="$ Retirado" Binding="{Binding ValorRetirado, StringFormat=C2}" Width="110" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Saldo Final" Binding="{Binding SaldoFinal, StringFormat=C2}" Width="110" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Saldo Final Informado" Binding="{Binding SaldoFinalInformado, StringFormat=C2}" Width="150" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Quebra de Caixa" Binding="{Binding QuebraCaixa, StringFormat=C2}" Width="120" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                        <DataGridTextColumn Header="Reprocessado" Binding="{Binding Reprocessado}" Width="110" ElementStyle="{StaticResource TextoCentralizadoCaixasAnterioresStyle}"/>
+                    </DataGrid.Columns>
+
+                </DataGrid>
+
+            </ScrollViewer>
+
+        </Grid>
+
+        <!-- Painel: Conferir Meio de Pagamento -->
+        <local:ConferirMeioPagamentoView x:Name="PainelConferirMeioPagamento" Grid.Row="4" Visibility="Collapsed"/>
+
+    </Grid>
+
+</UserControl>

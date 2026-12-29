@@ -1,0 +1,539 @@
+<Window x:Class="Papelaria.CaixaRelatorioWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Caixa"
+        Height="740"
+        Width="1060"
+        MinWidth="880"
+        MinHeight="560"
+        MaxWidth="{x:Static SystemParameters.MaximizedPrimaryScreenWidth}"
+        MaxHeight="{x:Static SystemParameters.MaximizedPrimaryScreenHeight}"
+        WindowStartupLocation="CenterOwner"
+        Background="#EDF0F5"
+        KeyDown="Window_KeyDown">
+
+    <Window.Resources>
+        <ResourceDictionary>
+
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="EstiloFormulario.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Cores de seleção da tabela (neutras) -->
+            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#F5F9FF"/>
+            <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#F5F9FF"/>
+            <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#0F172A"/>
+            <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="#0F172A"/>
+
+            <!-- Abas (cor, negrito e indicador são trocados pelo code-behind) -->
+            <Style x:Key="AbaStyle" TargetType="Button">
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="FontSize" Value="15"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Foreground" Value="#64748B"/>
+                <Setter Property="Padding" Value="0"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Focusable" Value="False"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ContentPresenter/>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- Cartões de resumo (topo) -->
+            <Style x:Key="KpiCardStyle" TargetType="Border" BasedOn="{StaticResource CardStyle}">
+                <Setter Property="Padding" Value="18,14,18,16"/>
+                <Setter Property="Margin" Value="0"/>
+            </Style>
+
+            <Style x:Key="KpiRotuloStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12.5"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Foreground" Value="#64748B"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+
+            <Style x:Key="KpiValorStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="24"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Foreground" Value="#0F172A"/>
+                <Setter Property="Margin" Value="0,6,0,0"/>
+            </Style>
+
+            <!-- Linhas do "Saldo do Caixa" -->
+            <Style x:Key="LinhaRotuloStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="14"/>
+                <Setter Property="Foreground" Value="#334155"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+
+            <Style x:Key="LinhaValorStyle" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="14.5"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Foreground" Value="#0F172A"/>
+                <Setter Property="HorizontalAlignment" Value="Right"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+
+            <!-- Tabelas -->
+            <Style x:Key="CabecalhoTabelaStyle" TargetType="DataGridColumnHeader">
+                <Setter Property="Background" Value="#F5F6F8"/>
+                <Setter Property="Foreground" Value="#334155"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="FontSize" Value="12.5"/>
+                <Setter Property="Padding" Value="14,0"/>
+                <Setter Property="Height" Value="40"/>
+                <Setter Property="BorderBrush" Value="#CBD3DF"/>
+                <Setter Property="BorderThickness" Value="0,0,0,1"/>
+                <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            </Style>
+
+            <Style x:Key="LinhaTabelaStyle" TargetType="DataGridRow">
+                <Setter Property="Background" Value="White"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="#F5F9FF"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Linha "TOTAL" em destaque (Meios de Pagamento) -->
+            <Style x:Key="LinhaMeioStyle" TargetType="DataGridRow" BasedOn="{StaticResource LinhaTabelaStyle}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Meio}" Value="TOTAL">
+                        <Setter Property="Background" Value="#E8F3FE"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Linha "TOTAL" em destaque (Movimentação de Estoque) -->
+            <Style x:Key="LinhaMovimentacaoStyle" TargetType="DataGridRow" BasedOn="{StaticResource LinhaTabelaStyle}">
+                <Style.Triggers>
+                    <DataTrigger Binding="{Binding Produto}" Value="TOTAL">
+                        <Setter Property="Background" Value="#E8F3FE"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                    </DataTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style x:Key="CelulaTabelaStyle" TargetType="DataGridCell">
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Background" Value="Transparent"/>
+                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="DataGridCell">
+                            <Border Background="{TemplateBinding Background}" Padding="14,0">
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="TextoEsquerdaStyle" TargetType="TextBlock">
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="FontSize" Value="14"/>
+            </Style>
+
+            <Style x:Key="TextoDireitaStyle" TargetType="TextBlock" BasedOn="{StaticResource TextoEsquerdaStyle}">
+                <Setter Property="HorizontalAlignment" Value="Right"/>
+                <Setter Property="TextAlignment" Value="Right"/>
+            </Style>
+
+            <Style x:Key="TextoCentroStyle" TargetType="TextBlock" BasedOn="{StaticResource TextoEsquerdaStyle}">
+                <Setter Property="HorizontalAlignment" Value="Center"/>
+                <Setter Property="TextAlignment" Value="Center"/>
+            </Style>
+
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- ===================== FAIXA DO TOPO ===================== -->
+        <Border Grid.Row="0" Padding="30,20">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                    <GradientStop Color="#1B2A47" Offset="0"/>
+                    <GradientStop Color="#24407A" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Width="48" Height="48" CornerRadius="12" Background="#26FFFFFF">
+                    <TextBlock Text="💰" FontFamily="Segoe UI Emoji" FontSize="24"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+
+                <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="TxtTituloJanela" Text="Caixa" FontSize="21" FontWeight="Bold" Foreground="White"/>
+                    <TextBlock x:Name="TxtSubtituloJanela" FontSize="12.5" Foreground="#B6C2DA" Margin="0,2,0,0"/>
+                </StackPanel>
+
+                <Border x:Name="BadgeStatus" Grid.Column="2" CornerRadius="14" Padding="14,5"
+                        Background="#D1FAE5" VerticalAlignment="Center">
+                    <TextBlock x:Name="TxtStatusCaixa" Text="ABERTO" FontSize="12" FontWeight="Bold" Foreground="#047857"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- ===================== ABAS ===================== -->
+        <Border Grid.Row="1" Background="White" BorderBrush="#CBD3DF" BorderThickness="0,0,0,1" Padding="30,14,30,0">
+            <StackPanel Orientation="Horizontal">
+
+                <StackPanel Margin="0,0,32,0">
+                    <Button x:Name="TabResumoFinanceiro" Content="Resumo Financeiro" Foreground="#0F172A" Style="{StaticResource AbaStyle}" Click="Aba_Click"/>
+                    <Border x:Name="IndicadorResumoFinanceiro" Height="3" CornerRadius="2,2,0,0" Background="#1296F3" Margin="0,11,0,0"/>
+                </StackPanel>
+
+                <StackPanel Margin="0,0,32,0">
+                    <Button x:Name="TabMeiosPagamento" Content="Meios de Pagamento" Style="{StaticResource AbaStyle}" Click="Aba_Click"/>
+                    <Border x:Name="IndicadorMeiosPagamento" Height="3" CornerRadius="2,2,0,0" Background="Transparent" Margin="0,11,0,0"/>
+                </StackPanel>
+
+                <StackPanel>
+                    <Button x:Name="TabMovimentacaoEstoque" Content="Movimentação de Estoque" Style="{StaticResource AbaStyle}" Click="Aba_Click"/>
+                    <Border x:Name="IndicadorMovimentacaoEstoque" Height="3" CornerRadius="2,2,0,0" Background="Transparent" Margin="0,11,0,0"/>
+                </StackPanel>
+
+            </StackPanel>
+        </Border>
+
+        <!-- ===================== CORPO ===================== -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      Focusable="False" FocusVisualStyle="{x:Null}">
+            <Grid Margin="30,24,30,10">
+
+                <!-- ============ RESUMO FINANCEIRO ============ -->
+                <StackPanel x:Name="PainelResumoFinanceiro">
+
+                    <!-- Cartões de resumo -->
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource KpiCardStyle}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="10" Height="10" Fill="#1296F3" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Vendas realizadas" Style="{StaticResource KpiRotuloStyle}"/>
+                                </StackPanel>
+                                <TextBlock x:Name="TxtCardVendas" Text="R$ 0,00" Style="{StaticResource KpiValorStyle}"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource KpiCardStyle}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="10" Height="10" Fill="#F59E0B" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Descontos concedidos" Style="{StaticResource KpiRotuloStyle}"/>
+                                </StackPanel>
+                                <TextBlock x:Name="TxtCardDescontos" Text="R$ 0,00" Style="{StaticResource KpiValorStyle}" Foreground="#B45309"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="4" Style="{StaticResource KpiCardStyle}">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="10" Height="10" Fill="#E11D2E" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Devoluções" Style="{StaticResource KpiRotuloStyle}"/>
+                                </StackPanel>
+                                <TextBlock x:Name="TxtCardDevolucoes" Text="R$ 0,00" Style="{StaticResource KpiValorStyle}" Foreground="#B91C1C"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="6" Style="{StaticResource KpiCardStyle}" Background="#ECFDF5" BorderBrush="#A7F3D0">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal">
+                                    <Ellipse Width="10" Height="10" Fill="#10B981" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Saldo final do caixa" Style="{StaticResource KpiRotuloStyle}"/>
+                                </StackPanel>
+                                <TextBlock x:Name="TxtCardSaldoFinal" Text="R$ 0,00" Style="{StaticResource KpiValorStyle}" Foreground="#047857"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <!-- Valores recebidos  +  Saldo do caixa -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="16"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Valores recebidos por forma de pagamento -->
+                        <Border Grid.Column="0" Style="{StaticResource CardStyle}" VerticalAlignment="Top" Margin="0">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <Border Style="{StaticResource AcentoSecaoStyle}"/>
+                                    <TextBlock Text="VALORES RECEBIDOS" Style="{StaticResource SecaoTituloStyle}"/>
+                                </StackPanel>
+                                <Border Style="{StaticResource DivisorStyle}"/>
+
+                                <Border BorderBrush="#CBD3DF" BorderThickness="1" CornerRadius="8" Background="White">
+                                    <DataGrid x:Name="GridRecebidosPorMeio"
+                                              AutoGenerateColumns="False"
+                                              CanUserAddRows="False"
+                                              CanUserResizeColumns="False"
+                                              CanUserSortColumns="False"
+                                              IsReadOnly="True"
+                                              HeadersVisibility="Column"
+                                              GridLinesVisibility="Horizontal"
+                                              HorizontalGridLinesBrush="#EEF1F5"
+                                              Background="White"
+                                              BorderThickness="0"
+                                              RowHeaderWidth="0"
+                                              RowHeight="42"
+                                              ColumnHeaderStyle="{StaticResource CabecalhoTabelaStyle}"
+                                              RowStyle="{StaticResource LinhaTabelaStyle}"
+                                              CellStyle="{StaticResource CelulaTabelaStyle}"
+                                              HorizontalScrollBarVisibility="Disabled"
+                                              VerticalScrollBarVisibility="Disabled">
+                                        <DataGrid.Columns>
+                                            <DataGridTextColumn Header="FORMA DE PAGAMENTO" Binding="{Binding Meio}" Width="*"
+                                                                ElementStyle="{StaticResource TextoEsquerdaStyle}"/>
+                                            <DataGridTextColumn Header="VALOR" Binding="{Binding Valor, StringFormat=C2, ConverterCulture=pt-BR}" Width="150"
+                                                                ElementStyle="{StaticResource TextoDireitaStyle}"/>
+                                        </DataGrid.Columns>
+                                    </DataGrid>
+                                </Border>
+
+                                <Border Background="#E8F3FE" CornerRadius="8" Padding="16,11" Margin="0,12,0,0">
+                                    <Grid>
+                                        <TextBlock Text="Total recebido" FontSize="14.5" FontWeight="Bold" Foreground="#0B5FA5"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TxtTotalRecebido" Text="R$ 0,00" FontSize="16" FontWeight="Bold" Foreground="#0B5FA5"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Saldo do caixa (a conta, passo a passo) -->
+                        <StackPanel Grid.Column="2">
+
+                            <Border Style="{StaticResource CardStyle}" VerticalAlignment="Top" Margin="0">
+                                <StackPanel>
+                                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                        <Border Style="{StaticResource AcentoSecaoStyle}"/>
+                                        <TextBlock Text="SALDO DO CAIXA" Style="{StaticResource SecaoTituloStyle}"/>
+                                    </StackPanel>
+                                    <Border Style="{StaticResource DivisorStyle}" Margin="0,0,0,4"/>
+
+                                    <Grid Margin="2,10">
+                                        <TextBlock Text="Saldo inicial" Style="{StaticResource LinhaRotuloStyle}"/>
+                                        <TextBlock x:Name="TxtSaldoInicial" Text="R$ 0,00" Style="{StaticResource LinhaValorStyle}"/>
+                                    </Grid>
+                                    <Border Height="1" Background="#EEF1F5"/>
+
+                                    <Grid Margin="2,10">
+                                        <TextBlock Text="+  Valores recebidos (vendas)" Style="{StaticResource LinhaRotuloStyle}"/>
+                                        <TextBlock x:Name="TxtSaldoValoresRecebidos" Text="R$ 0,00" Style="{StaticResource LinhaValorStyle}" Foreground="#047857"/>
+                                    </Grid>
+                                    <Border Height="1" Background="#EEF1F5"/>
+
+                                    <Grid Margin="2,10">
+                                        <TextBlock Text="+  Dinheiro adicionado" Style="{StaticResource LinhaRotuloStyle}"/>
+                                        <TextBlock x:Name="TxtDinheiroAdicionado" Text="R$ 0,00" Style="{StaticResource LinhaValorStyle}" Foreground="#047857"/>
+                                    </Grid>
+                                    <Border Height="1" Background="#EEF1F5"/>
+
+                                    <Grid Margin="2,10">
+                                        <TextBlock Text="−  Dinheiro retirado" Style="{StaticResource LinhaRotuloStyle}"/>
+                                        <TextBlock x:Name="TxtDinheiroRetirado" Text="R$ 0,00" Style="{StaticResource LinhaValorStyle}" Foreground="#B91C1C"/>
+                                    </Grid>
+                                    <Border Height="1" Background="#EEF1F5"/>
+
+                                    <Grid Margin="2,10">
+                                        <TextBlock Text="−  Devoluções" Style="{StaticResource LinhaRotuloStyle}"/>
+                                        <TextBlock x:Name="TxtSaldoDevolucoes" Text="R$ 0,00" Style="{StaticResource LinhaValorStyle}" Foreground="#B91C1C"/>
+                                    </Grid>
+
+                                    <Border Background="#E8F3FE" BorderBrush="#BFDDF8" BorderThickness="1" CornerRadius="8"
+                                            Padding="16,12" Margin="0,8,0,0">
+                                        <Grid>
+                                            <TextBlock Text="Saldo final" FontSize="15" FontWeight="Bold" Foreground="#0B5FA5"
+                                                       VerticalAlignment="Center"/>
+                                            <TextBlock x:Name="TxtSaldoFinal" Text="R$ 0,00" FontSize="19" FontWeight="Bold" Foreground="#0B5FA5"
+                                                       HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Saldo informado / Quebra de caixa: só em caixas já fechados -->
+                            <StackPanel x:Name="PainelFechamento" Visibility="Collapsed" Margin="0,14,0,0">
+
+                                <Border BorderBrush="#BFDDF8" BorderThickness="1" Background="#F5FAFF" CornerRadius="8" Padding="16,12">
+                                    <Grid>
+                                        <TextBlock Text="Saldo informado no fechamento" FontSize="14" FontWeight="SemiBold" Foreground="#0B5FA5"
+                                                   VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TxtSaldoInformado" Text="R$ 0,00" FontSize="16" FontWeight="Bold" Foreground="#0B5FA5"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+
+                                <Border x:Name="BoxQuebra" BorderBrush="#F5B5B9" BorderThickness="1" Background="#FDEDEE"
+                                        CornerRadius="8" Padding="16,12" Margin="0,10,0,0">
+                                    <Grid>
+                                        <TextBlock x:Name="TxtRotuloQuebra" Text="Quebra de caixa" FontSize="14" FontWeight="SemiBold"
+                                                   Foreground="#B91C1C" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TxtQuebraCaixa" Text="R$ 0,00" FontSize="16" FontWeight="Bold" Foreground="#B91C1C"
+                                                   HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                    </Grid>
+                                </Border>
+
+                            </StackPanel>
+
+                        </StackPanel>
+                    </Grid>
+
+                </StackPanel>
+
+                <!-- ============ MEIOS DE PAGAMENTO ============ -->
+                <Border x:Name="PainelMeiosPagamento" Style="{StaticResource CardStyle}" Visibility="Collapsed" Margin="0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Border Style="{StaticResource AcentoSecaoStyle}"/>
+                            <TextBlock Text="MOVIMENTO POR FORMA DE PAGAMENTO" Style="{StaticResource SecaoTituloStyle}"/>
+                        </StackPanel>
+                        <Border Style="{StaticResource DivisorStyle}"/>
+
+                        <Border BorderBrush="#CBD3DF" BorderThickness="1" CornerRadius="8" Background="White">
+                            <DataGrid x:Name="GridMeiosPagamento"
+                                      AutoGenerateColumns="False"
+                                      CanUserAddRows="False"
+                                      CanUserResizeColumns="False"
+                                      CanUserSortColumns="False"
+                                      IsReadOnly="True"
+                                      HeadersVisibility="Column"
+                                      GridLinesVisibility="Horizontal"
+                                      HorizontalGridLinesBrush="#EEF1F5"
+                                      Background="White"
+                                      BorderThickness="0"
+                                      RowHeaderWidth="0"
+                                      RowHeight="44"
+                                      ColumnHeaderStyle="{StaticResource CabecalhoTabelaStyle}"
+                                      RowStyle="{StaticResource LinhaMeioStyle}"
+                                      CellStyle="{StaticResource CelulaTabelaStyle}"
+                                      HorizontalScrollBarVisibility="Disabled"
+                                      VerticalScrollBarVisibility="Disabled">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="FORMA DE PAGAMENTO" Binding="{Binding Meio}" Width="*" MinWidth="170"
+                                                        ElementStyle="{StaticResource TextoEsquerdaStyle}"/>
+                                    <DataGridTextColumn Header="SALDO INICIAL" Binding="{Binding SaldoInicial, StringFormat=C2, ConverterCulture=pt-BR}" Width="120"
+                                                        ElementStyle="{StaticResource TextoDireitaStyle}"/>
+                                    <DataGridTextColumn Header="VENDAS" Binding="{Binding Vendas, StringFormat=C2, ConverterCulture=pt-BR}" Width="110"
+                                                        ElementStyle="{StaticResource TextoDireitaStyle}"/>
+                                    <DataGridTextColumn Header="DEVOLUÇÕES" Binding="{Binding Devolucoes, StringFormat=C2, ConverterCulture=pt-BR}" Width="120"
+                                                        ElementStyle="{StaticResource TextoDireitaStyle}"/>
+                                    <DataGridTextColumn Header="PAGTO CP" Binding="{Binding PagtoCp, StringFormat=C2, ConverterCulture=pt-BR}" Width="100"
+                                                        ElementStyle="{StaticResource TextoDireitaStyle}"/>
+                                    <DataGridTextColumn Header="SANGRIA" Binding="{Binding Sangria, StringFormat=C2, ConverterCulture=pt-BR}" Width="110"
+                                                        ElementStyle="{StaticResource TextoDireitaStyle}"/>
+                                    <DataGridTextColumn Header="SUPRIMENTO" Binding="{Binding Suprimento, StringFormat=C2, ConverterCulture=pt-BR}" Width="120"
+                                                        ElementStyle="{StaticResource TextoDireitaStyle}"/>
+                                    <DataGridTextColumn Header="TOTAL" Binding="{Binding Total, StringFormat=C2, ConverterCulture=pt-BR}" Width="120"
+                                                        ElementStyle="{StaticResource TextoDireitaStyle}"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Border>
+
+                        <TextBlock x:Name="TxtObsTroco" FontSize="12.5" Foreground="#64748B" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- ============ MOVIMENTAÇÃO DE ESTOQUE ============ -->
+                <Border x:Name="PainelMovimentacaoEstoque" Style="{StaticResource CardStyle}" Visibility="Collapsed" Margin="0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                            <Border Style="{StaticResource AcentoSecaoStyle}"/>
+                            <TextBlock Text="MOVIMENTAÇÃO DE ESTOQUE POR PRODUTO" Style="{StaticResource SecaoTituloStyle}"/>
+                        </StackPanel>
+                        <Border Style="{StaticResource DivisorStyle}"/>
+
+                        <Border BorderBrush="#CBD3DF" BorderThickness="1" CornerRadius="8" Background="White">
+                            <DataGrid x:Name="GridMovimentacaoEstoque"
+                                      AutoGenerateColumns="False"
+                                      CanUserAddRows="False"
+                                      CanUserResizeColumns="False"
+                                      CanUserSortColumns="False"
+                                      IsReadOnly="True"
+                                      HeadersVisibility="Column"
+                                      GridLinesVisibility="Horizontal"
+                                      HorizontalGridLinesBrush="#EEF1F5"
+                                      Background="White"
+                                      BorderThickness="0"
+                                      RowHeaderWidth="0"
+                                      RowHeight="42"
+                                      MaxHeight="420"
+                                      ColumnHeaderStyle="{StaticResource CabecalhoTabelaStyle}"
+                                      RowStyle="{StaticResource LinhaMovimentacaoStyle}"
+                                      CellStyle="{StaticResource CelulaTabelaStyle}"
+                                      HorizontalScrollBarVisibility="Disabled">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="CÓDIGO" Binding="{Binding Codigo}" Width="170"
+                                                        ElementStyle="{StaticResource TextoEsquerdaStyle}"/>
+                                    <DataGridTextColumn Header="PRODUTO" Binding="{Binding Produto}" Width="*"
+                                                        ElementStyle="{StaticResource TextoEsquerdaStyle}"/>
+                                    <DataGridTextColumn Header="SAIU (VENDAS)" Binding="{Binding Vendido}" Width="140"
+                                                        ElementStyle="{StaticResource TextoCentroStyle}"/>
+                                    <DataGridTextColumn Header="VOLTOU (DEVOLUÇÕES)" Binding="{Binding Devolvido}" Width="190"
+                                                        ElementStyle="{StaticResource TextoCentroStyle}"/>
+                                    <DataGridTextColumn Header="SALDO" Binding="{Binding Saldo, StringFormat={}{0:+#;-#;0}}" Width="110"
+                                                        ElementStyle="{StaticResource TextoCentroStyle}"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Border>
+
+                        <TextBlock x:Name="TxtObsMovimentacaoEstoque" FontSize="12.5" Foreground="#64748B" TextWrapping="Wrap" Margin="0,12,0,0"/>
+                    </StackPanel>
+                </Border>
+
+            </Grid>
+        </ScrollViewer>
+
+        <!-- ===================== RODAPÉ ===================== -->
+        <Border Grid.Row="3" Background="White" BorderBrush="#CBD3DF" BorderThickness="0,1,0,0" Padding="30,14">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock x:Name="TxtRodapeInfo" Grid.Column="0" FontSize="12.5" Foreground="#64748B"
+                           VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,20,0"/>
+
+                <Button Grid.Column="1" Style="{StaticResource CancelarButtonStyle}" Content="Fechar" Click="BtnFechar_Click"/>
+            </Grid>
+        </Border>
+
+    </Grid>
+
+</Window>

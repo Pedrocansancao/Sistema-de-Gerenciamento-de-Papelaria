@@ -1,0 +1,55 @@
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Arquivos de compilação
+bin/
+obj/
+Debug/
+Release/
+publish/
+
+# Configurações locais
+.env
+.env.*
+!.env.example
+appsettings.Local.json
+appsettings.Development.json
+secrets.json
+backup.json
+*.cnf
+
+# Logs e arquivos temporários
+*.log
+*.tmp
+*.bak
+
+# Backups e bancos de dados
+Backups/
+*.sql
+!/banco-estrutura.sql
+*.db
+*.sqlite
+*.sqlite3
+*.mdf
+*.ldf
+*.dump
+*.zip
+*.rar
+*.7z
+
+# Certificados e chaves privadas
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Arquivos do Windows
+Thumbs.db
+Desktop.ini
+# Perfis locais de publicação
+Properties/PublishProfiles/
