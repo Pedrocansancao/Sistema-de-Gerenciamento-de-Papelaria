@@ -31,7 +31,7 @@ backup.json
 # Backups e bancos de dados
 Backups/
 *.sql
-!/banco-estrutura.sql
+!/Database/banco-estrutura.sql
 *.db
 *.sqlite
 *.sqlite3
