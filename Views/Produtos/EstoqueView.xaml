@@ -5,7 +5,7 @@
     <UserControl.Resources>
       <ResourceDictionary>
         <ResourceDictionary.MergedDictionaries>
-            <ResourceDictionary Source="EstiloFiltros.xaml"/>
+            <ResourceDictionary Source="/Resources/EstiloFiltros.xaml"/>
         </ResourceDictionary.MergedDictionaries>
 
         <Style x:Key="AbaStyle" TargetType="Button">

@@ -18,7 +18,7 @@
         <ResourceDictionary>
 
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="EstiloFormulario.xaml"/>
+                <ResourceDictionary Source="/Resources/EstiloFormulario.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
             <!-- true quando o valor é maior que zero (usado pra destacar o saldo e mostrar o botão "Tudo") -->

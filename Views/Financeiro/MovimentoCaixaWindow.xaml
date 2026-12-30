@@ -17,7 +17,7 @@
         <ResourceDictionary>
 
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="EstiloFormulario.xaml"/>
+                <ResourceDictionary Source="/Resources/EstiloFormulario.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
             <!-- Botão "chip" de forma de pagamento (Dinheiro / Cartão / Pix) -->

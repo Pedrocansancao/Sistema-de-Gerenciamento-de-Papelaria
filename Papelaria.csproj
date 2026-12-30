@@ -14,10 +14,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Dados\Entidades\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <Resource Include="imagens\icone.ico" />
     <Resource Include="imagens\logo.png" />
   </ItemGroup>

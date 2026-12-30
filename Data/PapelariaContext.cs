@@ -27,19 +27,24 @@ namespace PapelariaDb
         public PapelariaContext(DbContextOptions<PapelariaContext> options) : base(options) { }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-	{
+{
     if (optionsBuilder.IsConfigured)
         return;
 
-    // Configure as credenciais do seu banco de dados MySQL local.
-    const string connectionString =
-        "Server=127.0.0.1;Port=3306;Database=papelaria;User=SEU_USUARIO;Password=SUA_SENHA";
+    var connectionString = System.Environment.GetEnvironmentVariable(
+        "PAPELARIA_CONNECTION_STRING");
 
-    var versaoServidor = new MySqlServerVersion(new System.Version(8, 0, 40));
+    if (string.IsNullOrWhiteSpace(connectionString))
+    {
+        throw new System.InvalidOperationException(
+            "Configure a variável de ambiente PAPELARIA_CONNECTION_STRING.");
+    }
+
+    var versaoServidor = new MySqlServerVersion(
+        new System.Version(8, 0, 40));
 
     optionsBuilder.UseMySql(connectionString, versaoServidor);
-	}
-
+}
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             // ---------- Produto ----------

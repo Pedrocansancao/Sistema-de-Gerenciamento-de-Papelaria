@@ -8,7 +8,7 @@
         <ResourceDictionary>
 
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="EstiloFormulario.xaml"/>
+                <ResourceDictionary Source="/Resources/EstiloFormulario.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
             <!-- Campo que só aceita números (Telefone, CNPJ, I.E.) -->

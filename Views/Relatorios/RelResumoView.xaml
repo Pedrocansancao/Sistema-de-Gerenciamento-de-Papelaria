@@ -10,7 +10,7 @@
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="EstiloRelatorios.xaml"/>
+                <ResourceDictionary Source="/Resources/EstiloRelatorios.xaml"/>
             </ResourceDictionary.MergedDictionaries>
 
             <!-- Cartão de indicador (clicável: escolhe o que o gráfico mostra) -->
