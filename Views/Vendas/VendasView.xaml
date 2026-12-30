@@ -605,7 +605,10 @@
                             <TextBlock x:Name="TxtDetalheNumero" Text="Venda #0" FontSize="20" FontWeight="Bold" Foreground="#0F172A"/>
                         </StackPanel>
 
-                        <Button Grid.Column="2" Style="{StaticResource ImprimirPainelStyle}" Content="🖶  Imprimir" Click="BtnImprimirDetalhe_Click"/>
+                        <StackPanel Grid.Column="2" Orientation="Horizontal">
+                            <Button Style="{StaticResource ImprimirPainelStyle}" Content="Salvar PDF" Click="BtnSalvarPdf_Click" Margin="0,0,8,0"/>
+                            <Button Style="{StaticResource ImprimirPainelStyle}" Content="🖶  Imprimir" Click="BtnImprimirDetalhe_Click"/>
+                        </StackPanel>
                     </Grid>
                 </Border>
 

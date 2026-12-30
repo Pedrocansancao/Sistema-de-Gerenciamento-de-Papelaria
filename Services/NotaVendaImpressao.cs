@@ -224,6 +224,46 @@ namespace Papelaria
             }
         }
 
+        /// <summary>
+        /// Salva a nota em PDF usando a impressora "Microsoft Print to PDF" do Windows,
+        /// que pergunta o nome e a pasta do arquivo.
+        /// </summary>
+        public static void SalvarPdf(int vendaId, Window owner)
+        {
+            try
+            {
+                var fila = ObterFila("Microsoft Print to PDF");
+                if (fila == null)
+                {
+                    ConfirmacaoWindow.Avisar(
+                        "Salvar PDF",
+                        "A impressora \"Microsoft Print to PDF\" não está instalada neste computador. Ative em \"Recursos do Windows\".",
+                        owner);
+                    return;
+                }
+
+                var nota = Carregar(vendaId);
+
+                var dialogo = new PrintDialog { PrintQueue = fila };
+                dialogo.PrintTicket.PageMediaSize = new PageMediaSize(PageMediaSizeName.ISOA4);
+
+                var paginador = new NotaPaginator(nota, new Size(793.7, 1122.5)); // A4
+
+                dialogo.PrintDocument(paginador, $"Venda {nota.Numero}");
+            }
+            catch (PrintingCanceledException)
+            {
+                // O usuário fechou a janela de salvar: não é erro.
+            }
+            catch (Exception ex)
+            {
+                ConfirmacaoWindow.Avisar(
+                    "PDF não salvo",
+                    "O arquivo não foi gravado. Se você não cancelou, tente outra pasta.\n\n" + ex.Message,
+                    owner);
+            }
+        }
+
         /// <summary>Acha a fila de impressão pelo nome salvo em Configurações (null = usar a padrão do Windows).</summary>
         private static PrintQueue ObterFila(string nome)
         {

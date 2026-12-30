@@ -5,7 +5,7 @@
     <UserControl.Resources>
       <ResourceDictionary>
         <ResourceDictionary.MergedDictionaries>
-            <ResourceDictionary Source="/Resources/EstiloFiltros.xaml"/>
+            <ResourceDictionary Source="EstiloFiltros.xaml"/>
         </ResourceDictionary.MergedDictionaries>
 
         <Style x:Key="AbaStyle" TargetType="Button">
@@ -466,36 +466,105 @@
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>
                 <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
             </Grid.RowDefinitions>
 
-            <!-- Adicionar + Busca + Filtro -->
-            <Grid Grid.Row="0" Margin="0,0,0,16">
+            <!-- Resumo -->
+            <Grid Grid.Row="2" Margin="0,14,0,0">
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="14"/>
-                    <ColumnDefinition Width="500"/>
-                    <ColumnDefinition Width="10"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="14"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Grid.Column="0" Background="White" CornerRadius="12" BorderBrush="#E2E8F0" BorderThickness="1" Padding="18,14">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="42" Height="42" CornerRadius="21" Background="#FEF2F2" Margin="0,0,14,0">
+                            <Ellipse Width="12" Height="12" Fill="#DC2626"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Vencidos" FontSize="13" Foreground="#64748B"/>
+                            <TextBlock x:Name="TxtTotalVencidos" Text="0" FontSize="22" FontWeight="Bold" Foreground="#0F172A"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="2" Background="White" CornerRadius="12" BorderBrush="#E2E8F0" BorderThickness="1" Padding="18,14">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="42" Height="42" CornerRadius="21" Background="#FFF7E6" Margin="0,0,14,0">
+                            <Ellipse Width="12" Height="12" Fill="#F59E0B"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Vencem em 30 dias" FontSize="13" Foreground="#64748B"/>
+                            <TextBlock x:Name="TxtTotalVencendo" Text="0" FontSize="22" FontWeight="Bold" Foreground="#0F172A"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="4" Background="White" CornerRadius="12" BorderBrush="#E2E8F0" BorderThickness="1" Padding="18,14">
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="42" Height="42" CornerRadius="21" Background="#ECFDF3" Margin="0,0,14,0">
+                            <Ellipse Width="12" Height="12" Fill="#16A34A"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="Em dia" FontSize="13" Foreground="#64748B"/>
+                            <TextBlock x:Name="TxtTotalEmDia" Text="0" FontSize="22" FontWeight="Bold" Foreground="#0F172A"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Busca + Filtro + Nova validade -->
+            <Grid Grid.Row="0" Margin="0,0,0,14">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="12"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
 
-                <Button Grid.Column="0"
-                        Style="{StaticResource BotaoAdicionarValidadeStyle}"
-                        Content="+"
-                        Click="BtnAdicionarValidade_Click"/>
+                <Border Grid.Column="0" Height="46" Background="White" CornerRadius="10" BorderBrush="#CBD5E1" BorderThickness="1">
+                    <Grid Margin="14,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                        <TextBlock Grid.Column="1" Text="Buscar produto..." FontSize="14" Foreground="#94A3B8" VerticalAlignment="Center" Margin="2,0,0,0" IsHitTestVisible="False">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=TxtBuscaValidade}" Value="">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        <TextBox x:Name="TxtBuscaValidade" Grid.Column="1" Background="Transparent" BorderThickness="0" FontSize="14"
+                                 VerticalAlignment="Center" TextChanged="TxtBuscaValidade_TextChanged"/>
+                    </Grid>
+                </Border>
 
-                <TextBox x:Name="TxtBuscaValidade"
-                         Grid.Column="2"
-                         Height="42"
-                         Padding="14,0"
-                         VerticalContentAlignment="Center"
-                         FontSize="14"
-                         BorderBrush="#D0D0D0"
-                         TextChanged="TxtBuscaValidade_TextChanged"/>
-
-                <ToggleButton x:Name="BtnSetaFiltroValidade" Grid.Column="4" Style="{StaticResource BotaoSetaStyle}"/>
+                <ToggleButton x:Name="BtnSetaFiltroValidade" Grid.Column="2" Height="46" Cursor="Hand">
+                    <ToggleButton.Template>
+                        <ControlTemplate TargetType="ToggleButton">
+                            <Border x:Name="Fundo" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="10" Padding="18,0">
+                                <TextBlock Text="Filtrar  ▾" FontSize="14" FontWeight="SemiBold" Foreground="#334155" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Fundo" Property="Background" Value="#F1F5F9"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </ToggleButton.Template>
+                </ToggleButton>
 
                 <Popup x:Name="PopupFiltroValidade"
-                       Grid.Column="4"
+                       Grid.Column="3"
                        PlacementTarget="{Binding ElementName=BtnSetaFiltroValidade}"
                        Placement="Bottom"
                        IsOpen="{Binding IsChecked, ElementName=BtnSetaFiltroValidade, Mode=TwoWay}"
@@ -512,69 +581,178 @@
 
                 </Popup>
 
+                <Button Grid.Column="5" Height="46" Cursor="Hand" Click="BtnAdicionarValidade_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Fundo" Background="#1296F3" CornerRadius="10" Padding="20,0">
+                                <TextBlock Text="+  Nova validade" FontSize="14" FontWeight="SemiBold" Foreground="White" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Fundo" Property="Background" Value="#0B7FD1"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
             </Grid>
 
             <!-- Tabela -->
-            <Grid Grid.Row="1">
+            <Border Grid.Row="1" Background="White" BorderBrush="#64748B" BorderThickness="1.5">
+                <Grid>
+                    <Grid.Resources>
+                        <Style x:Key="AcaoStyle" TargetType="Button">
+                            <Setter Property="Background" Value="White"/>
+                            <Setter Property="Foreground" Value="#334155"/>
+                            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+                            <Setter Property="FontSize" Value="13"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                            <Setter Property="Height" Value="32"/>
+                            <Setter Property="Cursor" Value="Hand"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="Fundo" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                                BorderThickness="1" CornerRadius="8" Padding="14,0">
+                                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="Fundo" Property="Opacity" Value="0.8"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                        <Style x:Key="TextoValidadeStyle" TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="#0F172A"/>
+                            <Setter Property="VerticalAlignment" Value="Center"/>
+                            <Setter Property="Margin" Value="14,0"/>
+                            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                        </Style>
+                    </Grid.Resources>
 
-                <DataGrid x:Name="ListaControleValidade"
-                          HorizontalAlignment="Left"
-                          VerticalAlignment="Top"
-                          Width="900"
-                          AutoGenerateColumns="False"
-                          CanUserAddRows="False"
-                          IsReadOnly="True"
-                          HeadersVisibility="Column"
-                          GridLinesVisibility="All"
-                          BorderThickness="1.4"
-                          BorderBrush="#A0A0A0"
-                          RowHeight="56"
-                          Style="{StaticResource DataGridEstoqueStyle}"
-                          ColumnHeaderStyle="{StaticResource ColumnHeaderEstoqueStyle}"
-                          RowStyle="{StaticResource RowEstoqueStyle}"
-                          CellStyle="{StaticResource CelulaCentralizadaEstoqueStyle}"
-                          ScrollViewer.HorizontalScrollBarVisibility="Auto"
-                          ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <DataGrid x:Name="ListaControleValidade"
+                              AutoGenerateColumns="False" CanUserAddRows="False" IsReadOnly="True"
+                              HeadersVisibility="Column" GridLinesVisibility="All" HorizontalGridLinesBrush="#94A3B8" VerticalGridLinesBrush="#94A3B8"
+                              Background="Transparent" BorderThickness="0" RowHeight="54" FontSize="14" Foreground="#0F172A">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="Foreground" Value="#1E293B"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                                <Setter Property="FontSize" Value="13"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="DataGridColumnHeader">
+                                            <Border Background="#E2E8F0" BorderBrush="#94A3B8" BorderThickness="0,0,1,2" Padding="14,12">
+                                                <ContentPresenter VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow">
+                                <Setter Property="Background" Value="White"/>
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#F1F5F9"/>
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter Property="Background" Value="#E8F3FD"/>
+                                        <Setter Property="Foreground" Value="#0F172A"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+                        <DataGrid.CellStyle>
+                            <Style TargetType="DataGridCell">
+                                <Setter Property="Foreground" Value="#0F172A"/>
+                                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="DataGridCell">
+                                            <Grid Background="Transparent">
+                                                <ContentPresenter VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </DataGrid.CellStyle>
 
-                    <DataGrid.Columns>
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="Situação" Width="150">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border CornerRadius="11" Padding="10,3" Margin="14,0" HorizontalAlignment="Left">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="Background" Value="#ECFDF3"/>
+                                                    <Setter Property="TextElement.Foreground" Value="#067647"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Situacao}" Value="Vence em breve">
+                                                            <Setter Property="Background" Value="#FFF7E6"/>
+                                                            <Setter Property="TextElement.Foreground" Value="#B45309"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Situacao}" Value="Vencido">
+                                                            <Setter Property="Background" Value="#FEF2F2"/>
+                                                            <Setter Property="TextElement.Foreground" Value="#B91C1C"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Situacao}" Value="Baixado">
+                                                            <Setter Property="Background" Value="#F1F5F9"/>
+                                                            <Setter Property="TextElement.Foreground" Value="#64748B"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+                                            <TextBlock Text="{Binding Situacao}" FontSize="12" FontWeight="SemiBold"/>
+                                        </Border>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
 
-                        <DataGridTemplateColumn Header="Ação" Width="150">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                                        <Button Content="Editar"
-                                                Style="{StaticResource BotaoAbrirStyle}"
-                                                Click="BtnEditarValidade_Click"
-                                                Tag="{Binding}"
-                                                Margin="0,0,6,0"/>
-                                        <Button Content="Baixar"
-                                                Style="{StaticResource BotaoBaixarStyle}"
-                                                Click="BtnBaixarValidade_Click"
-                                                Tag="{Binding}"/>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="Produto" Binding="{Binding ProdutoNome}" Width="2*" FontWeight="SemiBold" ElementStyle="{StaticResource TextoValidadeStyle}"/>
+                            <DataGridTextColumn Header="Código" Binding="{Binding Codigo}" Width="150" FontWeight="Normal" ElementStyle="{StaticResource TextoValidadeStyle}"/>
+                            <DataGridTextColumn Header="Validade" Binding="{Binding ValidadeExibicao}" Width="110" FontWeight="Normal" ElementStyle="{StaticResource TextoValidadeStyle}"/>
+                            <DataGridTextColumn Header="Prazo" Binding="{Binding PrazoExibicao}" Width="160" FontWeight="Normal" ElementStyle="{StaticResource TextoValidadeStyle}"/>
+                            <DataGridTextColumn Header="Fornecedor" Binding="{Binding Fornecedor}" Width="*" FontWeight="Normal" ElementStyle="{StaticResource TextoValidadeStyle}"/>
 
-                        <DataGridTextColumn Header="Validade" Binding="{Binding ValidadeExibicao}" Width="120" ElementStyle="{StaticResource TextoCentralizadoEstoqueStyle}"/>
-                        <DataGridTextColumn Header="Produto" Binding="{Binding ProdutoNome}" Width="220" ElementStyle="{StaticResource TextoCentralizadoEstoqueStyle}"/>
-                        <DataGridTextColumn Header="Código" Binding="{Binding Codigo}" Width="150" ElementStyle="{StaticResource TextoCentralizadoEstoqueStyle}"/>
-                        <DataGridTextColumn Header="Dias para vencimento" Binding="{Binding DiasParaVencimento}" Width="170" ElementStyle="{StaticResource TextoCentralizadoEstoqueStyle}"/>
-                        <DataGridTextColumn Header="Fornecedor" Binding="{Binding Fornecedor}" Width="170" ElementStyle="{StaticResource TextoCentralizadoEstoqueStyle}"/>
+                            <DataGridTemplateColumn Header="Ações" Width="170">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Orientation="Horizontal" Margin="10,0">
+                                            <Button Content="Editar" Style="{StaticResource AcaoStyle}"
+                                                    Click="BtnEditarValidade_Click" Tag="{Binding}" Margin="0,0,8,0"/>
+                                            <Button Content="Baixar" Click="BtnBaixarValidade_Click" Tag="{Binding}">
+                                                <Button.Style>
+                                                    <Style TargetType="Button" BasedOn="{StaticResource AcaoStyle}">
+                                                        <Setter Property="Background" Value="#1296F3"/>
+                                                        <Setter Property="BorderBrush" Value="#1296F3"/>
+                                                        <Setter Property="Foreground" Value="White"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding Baixado}" Value="True">
+                                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Button.Style>
+                                            </Button>
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
 
-                    </DataGrid.Columns>
-
-                </DataGrid>
-
-                <TextBlock x:Name="TxtSemControleValidade"
-                           Text="&lt;nenhum controle de validade&gt;"
-                           Foreground="Gray"
-                           FontSize="14"
-                           HorizontalAlignment="Left"
-                           VerticalAlignment="Top"
-                           Margin="0,64,0,0"/>
-
-            </Grid>
+                    <TextBlock x:Name="TxtSemControleValidade"
+                               Text="Nenhum controle de validade. Clique em + para adicionar."
+                               Foreground="#64748B" FontSize="14"
+                               HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
 
         </Grid>
 

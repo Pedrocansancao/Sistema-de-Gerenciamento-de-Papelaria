@@ -33,12 +33,33 @@ namespace Papelaria
             CarregarContasAPagar();
             CarregarProdutosDestaque();
             CarregarContadoresGerais();
+            CarregarValidades();
+        }
+
+        private void CarregarValidades()
+        {
+            var atencao = ControleValidadeRepositorioTemporario.Itens.Where(v => v.PrecisaAtencao).ToList();
+            var vencidos = atencao.Count(v => v.DiasParaVencimento < 0);
+
+            TxtQtdValidade.Text = atencao.Count.ToString();
+            TxtDetalheValidade.Text = vencidos > 0
+                ? $"{vencidos} já vencido(s) • {atencao.Count - vencidos} a vencer em {ControleValidade.DiasDeAviso} dias"
+                : $"vencem em até {ControleValidade.DiasDeAviso} dias";
         }
 
         private void Cartao_Click(object sender, MouseButtonEventArgs e)
         {
             if ((sender as Border)?.Tag is string destino)
             {
+                // Abre o Estoque direto na aba Controle de Validade.
+                if (destino == "Validade" && System.Windows.Window.GetWindow(this) is MainWindow principal)
+                {
+                    var estoque = new EstoqueView();
+                    estoque.MostrarControleValidade();
+                    principal.ContentArea.Content = estoque;
+                    return;
+                }
+
                 NavegarSolicitado?.Invoke(destino);
             }
         }
@@ -92,7 +113,7 @@ namespace Papelaria
 
         private void CarregarCaixa()
         {
-            var saldo = CaixaRepositorioTemporario.Transacoes.Sum(t => t.TotalFinal);
+            var saldo = CaixaRepositorioTemporario.SaldoAtual; // inclui o saldo inicial
             TxtSaldoCaixa.Text = saldo.ToString("C2", Cultura);
         }
 

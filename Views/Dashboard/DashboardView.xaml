@@ -156,6 +156,8 @@
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="16"/>
                     <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="16"/>
+                    <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
                 <Border Grid.Column="0" Style="{StaticResource CartaoEstaticoStyle}">
@@ -179,6 +181,14 @@
                         <TextBlock Text="⚠️  Estoque Baixo" Style="{StaticResource TituloCartaoStyle}"/>
                         <TextBlock x:Name="TxtQtdEstoqueBaixo" Text="0 produtos" FontSize="17" FontWeight="Bold" Foreground="#E53935"/>
                         <TextBlock Text="precisam de reposição" FontSize="13" Foreground="#888888" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="6" Style="{StaticResource CartaoStyle}" Tag="Validade" MouseLeftButtonUp="Cartao_Click">
+                    <StackPanel>
+                        <TextBlock Text="⏰  Próximos do Vencimento" Style="{StaticResource TituloCartaoStyle}"/>
+                        <TextBlock x:Name="TxtQtdValidade" Text="0" FontSize="17" FontWeight="Bold" Foreground="#FB8C00"/>
+                        <TextBlock x:Name="TxtDetalheValidade" FontSize="13" Foreground="#888888" Margin="0,4,0,0" TextWrapping="Wrap"/>
                     </StackPanel>
                 </Border>
 

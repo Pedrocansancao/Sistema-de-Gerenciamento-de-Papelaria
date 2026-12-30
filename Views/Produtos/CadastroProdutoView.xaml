@@ -687,6 +687,11 @@
                                         <ComboBoxItem Content="KG"/>
                                         <ComboBoxItem Content="PCT"/>
                                         <ComboBoxItem Content="PAR"/>
+                                        <ComboBoxItem Content="M"/>
+                                        <ComboBoxItem Content="FL"/>
+                                        <ComboBoxItem Content="RL"/>
+                                        <ComboBoxItem Content="LATA"/>
+                                        <ComboBoxItem Content="BL"/>
                                     </ComboBox>
                                 </StackPanel>
 
@@ -694,6 +699,9 @@
                                     <TextBlock Text="Limite de estoque" Style="{StaticResource LabelStyle}"/>
                                     <ComboBox x:Name="CboLimiteEstoque" Style="{StaticResource ComboStyle}">
                                         <ComboBoxItem Content="Sem limite definido"/>
+                                        <ComboBoxItem Content="Avisar com 1 unidade"/>
+                                        <ComboBoxItem Content="Avisar com 2 unidades"/>
+                                        <ComboBoxItem Content="Avisar com 3 unidades"/>
                                         <ComboBoxItem Content="Avisar com 5 unidades"/>
                                         <ComboBoxItem Content="Avisar com 10 unidades"/>
                                         <ComboBoxItem Content="Avisar com 20 unidades"/>

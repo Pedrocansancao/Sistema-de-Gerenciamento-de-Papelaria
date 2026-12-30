@@ -460,6 +460,9 @@ namespace Papelaria.Migrations
                     b.Property<decimal>("PrecoCusto")
                         .HasColumnType("decimal(65,30)");
 
+                    b.Property<string>("Tributacao")
+                        .HasColumnType("longtext");
+
                     b.Property<string>("Unidade")
                         .HasColumnType("longtext");
 

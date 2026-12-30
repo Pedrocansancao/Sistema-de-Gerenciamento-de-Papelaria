@@ -40,6 +40,7 @@ namespace Papelaria
             TxtNomeProduto.Text = itemExistente.ProdutoNome;
             TxtValidade.Text = itemExistente.Validade.ToString("dd/MM/yyyy");
             TxtValidade.Foreground = System.Windows.Media.Brushes.Black;
+            AtualizarAviso();
 
             Loaded += (s, e) => TxtValidade.Focus();
         }
@@ -71,6 +72,8 @@ namespace Papelaria
 
         private void TxtValidade_TextChanged(object sender, TextChangedEventArgs e)
         {
+            AtualizarAviso();
+
             if (TxtValidade.Text == PlaceholderValidade)
                 return;
 
@@ -103,6 +106,31 @@ namespace Papelaria
             }
         }
 
+        /// <summary>Mostra, enquanto se digita, quanto falta para vencer.</summary>
+        private void AtualizarAviso()
+        {
+            if (PainelAviso == null)
+                return;
+
+            if (!DateTime.TryParseExact(TxtValidade.Text, "dd/MM/yyyy", CultureInfo.InvariantCulture,
+                DateTimeStyles.None, out var data))
+            {
+                PainelAviso.Visibility = Visibility.Collapsed;
+                return;
+            }
+
+            var item = new ControleValidade { Validade = data };
+            var cores = item.Situacao == "Vencido" ? ("#FEF2F2", "#B91C1C")
+                      : item.Situacao == "Vence em breve" ? ("#FFF7E6", "#B45309")
+                      : ("#ECFDF3", "#067647");
+            var conversor = new System.Windows.Media.BrushConverter();
+
+            PainelAviso.Background = (System.Windows.Media.Brush)conversor.ConvertFromString(cores.Item1);
+            TxtAviso.Foreground = (System.Windows.Media.Brush)conversor.ConvertFromString(cores.Item2);
+            TxtAviso.Text = $"{item.Situacao}  •  {item.PrazoExibicao}";
+            PainelAviso.Visibility = Visibility.Visible;
+        }
+
         // ===================== SALVAR / CANCELAR =====================
 
         private void BtnSalvar_Click(object sender, RoutedEventArgs e)
@@ -110,7 +138,7 @@ namespace Papelaria
             if (!DateTime.TryParseExact(TxtValidade.Text, "dd/MM/yyyy", CultureInfo.InvariantCulture,
                 DateTimeStyles.None, out var validade))
             {
-                MessageBox.Show("Informe uma data de validade válida.", "Atenção", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ConfirmacaoWindow.Avisar("Atenção", "Informe uma data de validade válida.", this);
                 TxtValidade.Focus();
                 return;
             }

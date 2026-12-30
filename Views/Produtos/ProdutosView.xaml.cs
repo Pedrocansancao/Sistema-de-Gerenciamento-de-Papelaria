@@ -85,6 +85,11 @@ namespace Papelaria
         public bool PermiteFracionamento { get; set; }
         public string Observacoes { get; set; }
 
+        // Dados fiscais (aba Tributação)
+        public string Ncm { get; set; }
+        public string Cest { get; set; }
+        public string Tributacao { get; set; }
+
         private string _fornecedoresTexto = string.Empty;
 
         /// <summary>Nomes dos fornecedores vinculados ao produto, separados por vírgula
@@ -253,7 +258,10 @@ namespace Papelaria
             LimiteEstoque = entidade.LimiteEstoque,
             Unidade = entidade.Unidade,
             PermiteFracionamento = entidade.PermiteFracionamento,
-            Observacoes = entidade.Observacoes
+            Observacoes = entidade.Observacoes,
+            Ncm = entidade.Ncm,
+            Cest = entidade.Cest,
+            Tributacao = entidade.Tributacao
         };
 
         private static void CopiarParaEntidade(Produto produto, PapelariaDb.Entidades.Produto entidade)
@@ -271,12 +279,28 @@ namespace Papelaria
             entidade.Unidade = produto.Unidade;
             entidade.PermiteFracionamento = produto.PermiteFracionamento;
             entidade.Observacoes = produto.Observacoes;
+            entidade.Ncm = produto.Ncm;
+            entidade.Cest = produto.Cest;
+            entidade.Tributacao = produto.Tributacao;
         }
     }
 
     public partial class ProdutosView : UserControl
     {
         private readonly ObservableCollection<Produto> _produtosFiltrados = new ObservableCollection<Produto>();
+
+        /// <summary>Onde o usuário estava na lista antes de abrir o cadastro de um produto.</summary>
+        private sealed class Posicao
+        {
+            public string Busca;
+            public bool SoDisponiveis;
+            public bool SoIndisponiveis;
+            public double Vertical;
+            public double Horizontal;
+            public int ProdutoId;
+        }
+
+        private static Posicao _posicaoSalva;
 
         public ProdutosView()
         {
@@ -294,7 +318,66 @@ namespace Papelaria
                 System.Diagnostics.Debug.WriteLine("Falha ao carregar fornecedores dos produtos: " + ex);
             }
 
+            var posicao = _posicaoSalva;
+            _posicaoSalva = null;
+
+            if (posicao != null)
+            {
+                // Volta a mesma busca e o mesmo filtro antes de montar a lista.
+                TxtBusca.Text = posicao.Busca;
+                if (posicao.SoDisponiveis) RbFiltroDisponivel.IsChecked = true;
+                if (posicao.SoIndisponiveis) RbFiltroIndisponivel.IsChecked = true;
+            }
+
             AtualizarLista();
+
+            if (posicao != null)
+            {
+                // A rolagem só pode ser restaurada depois que a tabela aparecer na tela.
+                Loaded += (s, e) => Dispatcher.BeginInvoke(
+                    new Action(() => RestaurarPosicao(posicao)),
+                    System.Windows.Threading.DispatcherPriority.ContextIdle);
+            }
+        }
+
+        private void SalvarPosicao(int produtoId)
+        {
+            var rolagem = AcharScrollViewer(GridProdutos);
+
+            _posicaoSalva = new Posicao
+            {
+                Busca = TxtBusca.Text,
+                SoDisponiveis = RbFiltroDisponivel.IsChecked == true,
+                SoIndisponiveis = RbFiltroIndisponivel.IsChecked == true,
+                Vertical = rolagem?.VerticalOffset ?? 0,
+                Horizontal = rolagem?.HorizontalOffset ?? 0,
+                ProdutoId = produtoId
+            };
+        }
+
+        private void RestaurarPosicao(Posicao posicao)
+        {
+            GridProdutos.UpdateLayout();
+            GridProdutos.SelectedItem = _produtosFiltrados.FirstOrDefault(p => p.Id == posicao.ProdutoId);
+
+            var rolagem = AcharScrollViewer(GridProdutos);
+            rolagem?.ScrollToVerticalOffset(posicao.Vertical);
+            rolagem?.ScrollToHorizontalOffset(posicao.Horizontal);
+        }
+
+        private static ScrollViewer AcharScrollViewer(DependencyObject elemento)
+        {
+            if (elemento is ScrollViewer encontrado)
+                return encontrado;
+
+            for (var i = 0; i < System.Windows.Media.VisualTreeHelper.GetChildrenCount(elemento); i++)
+            {
+                var filho = AcharScrollViewer(System.Windows.Media.VisualTreeHelper.GetChild(elemento, i));
+                if (filho != null)
+                    return filho;
+            }
+
+            return null;
         }
 
         private void AtualizarLista()
@@ -341,13 +424,17 @@ namespace Papelaria
         private void BtnAdicionar_Click(object sender, RoutedEventArgs e)
         {
             if (Window.GetWindow(this) is MainWindow mainWindow)
+            {
+                SalvarPosicao(0);
                 mainWindow.ContentArea.Content = new CadastroProdutoView();
+            }
         }
 
         private void BtnEditarLinha_Click(object sender, RoutedEventArgs e)
         {
             if ((sender as Button)?.Tag is Produto produto && Window.GetWindow(this) is MainWindow mainWindow)
             {
+                SalvarPosicao(produto.Id);
                 mainWindow.ContentArea.Content = new CadastroProdutoView(produto);
             }
         }
@@ -368,7 +455,10 @@ namespace Papelaria
             try
             {
                 ProdutosRepositorioTemporario.Excluir(produto);
-                AtualizarLista();
+
+                // Tira só essa linha, sem remontar a tabela, pra a rolagem ficar onde está.
+                _produtosFiltrados.Remove(produto);
+                TxtTitulo.Text = $"Produtos ({ProdutosRepositorioTemporario.Produtos.Count})";
             }
             catch (InvalidOperationException ex)
             {

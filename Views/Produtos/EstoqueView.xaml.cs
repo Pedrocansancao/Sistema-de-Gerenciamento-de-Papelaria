@@ -26,6 +26,22 @@ namespace Papelaria
 
         public string ValidadeExibicao => Validade.ToString("dd/MM/yyyy");
         public int DiasParaVencimento => (Validade.Date - DateTime.Today).Days;
+
+        /// <summary>Com quantos dias de antecedência o sistema começa a avisar.</summary>
+        public const int DiasDeAviso = 30;
+
+        /// <summary>Ainda na prateleira (não baixado) e vencido ou perto de vencer.</summary>
+        public bool PrecisaAtencao => !Baixado && DiasParaVencimento <= DiasDeAviso;
+
+        public string Situacao =>
+            Baixado ? "Baixado" :
+            DiasParaVencimento < 0 ? "Vencido" :
+            DiasParaVencimento <= DiasDeAviso ? "Vence em breve" : "Em dia";
+
+        public string PrazoExibicao =>
+            DiasParaVencimento == 0 ? "Vence hoje" :
+            DiasParaVencimento > 0 ? (DiasParaVencimento == 1 ? "Falta 1 dia" : $"Faltam {DiasParaVencimento} dias") :
+            DiasParaVencimento == -1 ? "Venceu ontem" : $"Venceu há {-DiasParaVencimento} dias";
     }
 
     /// <summary>Guarda os controles de validade, lendo e gravando de verdade no MySQL.</summary>
@@ -366,6 +382,14 @@ namespace Papelaria
             foreach (var item in lista.OrderBy(v => v.Validade))
                 _validadesFiltradas.Add(item);
 
+            if (TxtTotalEmDia != null)
+            {
+                var todos = ControleValidadeRepositorioTemporario.Itens;
+                TxtTotalVencidos.Text = todos.Count(v => v.Situacao == "Vencido").ToString();
+                TxtTotalVencendo.Text = todos.Count(v => v.Situacao == "Vence em breve").ToString();
+                TxtTotalEmDia.Text = todos.Count(v => v.Situacao == "Em dia").ToString();
+            }
+
             if (TxtSemControleValidade != null)
                 TxtSemControleValidade.Visibility = _validadesFiltradas.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         }
@@ -429,11 +453,19 @@ namespace Papelaria
         {
             if ((sender as Button)?.Tag is ControleValidade item)
             {
+                if (!ConfirmacaoWindow.Perguntar("Dar baixa",
+                        $"Dar baixa em \"{item.ProdutoNome}\" com validade {item.ValidadeExibicao}?",
+                        Window.GetWindow(this), "Sim, baixar", perigo: false))
+                    return;
+
                 item.Baixado = true;
                 ControleValidadeRepositorioTemporario.Atualizar(item);
                 AplicarFiltroValidade(TxtBuscaValidade?.Text ?? string.Empty);
             }
         }
+
+        /// <summary>Usado pelo card "Próximos do Vencimento" do Dashboard.</summary>
+        public void MostrarControleValidade() => Aba_Click(TabControleValidade, null);
 
         // ===================== ABAS =====================
 

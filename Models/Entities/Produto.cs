@@ -30,6 +30,7 @@ namespace PapelariaDb.Entidades
         public string Observacoes { get; set; }
         public string Ncm { get; set; }
         public string Cest { get; set; }
+        public string Tributacao { get; set; }
 
         // Navegação
         public ICollection<ProdutoFornecedor> Fornecedores { get; set; } = new List<ProdutoFornecedor>();

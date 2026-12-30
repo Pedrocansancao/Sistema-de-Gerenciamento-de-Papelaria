@@ -9,7 +9,7 @@ namespace Papelaria
 {
     public partial class ProdutoSelecaoWindow : Window
     {
-        private const string PlaceholderBusca = "Localize o produto por código ou descrição";
+        private const string PlaceholderBusca = "Código ou descrição do produto";
 
         private readonly ObservableCollection<Produto> _produtosFiltrados = new ObservableCollection<Produto>();
 
@@ -109,8 +109,7 @@ namespace Papelaria
             }
             else
             {
-                MessageBox.Show("Selecione um produto na lista.", "Atenção",
-                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                ConfirmacaoWindow.Avisar("Atenção", "Selecione um produto na lista.", this);
             }
         }
 

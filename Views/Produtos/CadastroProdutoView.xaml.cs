@@ -123,6 +123,16 @@ namespace Papelaria
                     break;
                 }
             }
+
+            // Dados fiscais (aba Tributação).
+            if (!string.IsNullOrEmpty(produto.Ncm))
+            {
+                TxtNcm.Foreground = System.Windows.Media.Brushes.Black;
+                TxtNcm.Text = produto.Ncm;
+            }
+            TxtCest.Text = produto.Cest ?? "";
+            TxtCest.IsEnabled = !string.IsNullOrEmpty(produto.Ncm) || !string.IsNullOrEmpty(produto.Cest);
+            TxtTributacaoFiscal.Text = produto.Tributacao ?? "";
         }
 
         // ===================== MÁSCARAS DE DIGITAÇÃO =====================
@@ -565,9 +575,9 @@ namespace Papelaria
                 return;
             }
 
-            // Preço de custo é obrigatório: sem ele não dá pra calcular o lucro do produto.
+            // Preço de custo é obrigatório só em produto novo (os importados do sistema antigo vieram sem custo).
             if (!decimal.TryParse(TxtPrecoCusto.Text, NumberStyles.Any, new CultureInfo("pt-BR"), out var precoCusto)
-                || precoCusto <= 0)
+                || (precoCusto <= 0 && _produtoEditando == null))
             {
                 MessageBox.Show("Informe o preço de custo do produto (maior que zero). " +
                                 "Ele é necessário para calcular o lucro.", "Atenção",
@@ -593,6 +603,9 @@ namespace Papelaria
             produto.LimiteEstoque = (CboLimiteEstoque.SelectedItem as ComboBoxItem)?.Content?.ToString();
             produto.Unidade = (CboUnidade.SelectedItem as ComboBoxItem)?.Content?.ToString();
             produto.PermiteFracionamento = ChkPermiteFracionamento.IsChecked == true;
+            produto.Ncm = TxtNcm.Text == PlaceholderNcm ? "" : TxtNcm.Text.Trim();
+            produto.Cest = TxtCest.Text.Trim();
+            produto.Tributacao = TxtTributacaoFiscal.Text.Trim();
 
             try
             {

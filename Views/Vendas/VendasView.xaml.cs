@@ -170,6 +170,14 @@ namespace Papelaria
             NotaVendaImpressao.Imprimir(_detalheAtual.Id, Window.GetWindow(this));
         }
 
+        private void BtnSalvarPdf_Click(object sender, RoutedEventArgs e)
+        {
+            if (_detalheAtual == null)
+                return;
+
+            NotaVendaImpressao.SalvarPdf(_detalheAtual.Id, Window.GetWindow(this));
+        }
+
         // ===================== CANCELAR VENDA =====================
 
         private void BtnCancelarVenda_Click(object sender, RoutedEventArgs e)
